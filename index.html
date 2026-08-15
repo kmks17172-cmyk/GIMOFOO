@@ -1,0 +1,1527 @@
+# GIMOFOO<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>帰郷グルメ（キキョウグルメ） | 都会にはない、地元だけの味</title>
+<!-- ============================================ -->
+<!-- カスタマイズ箇所①：SEO・OGP設定 -->
+<!-- ============================================ -->
+<meta name="description" content="上京したあなたへ。地元だけの味、覚えていますか？47都道府県の懐かしいご当地グルメをお届けします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================ */
+/* カスタマイズ箇所②：カラーパレット・基本設定 */
+/* ============================================ */
+:root {
+  --primary: #E8831A;       /* メインのオレンジ（夕焼け色） */
+  --primary-dark: #C86A0A;
+  --cream: #FFF8F0;          /* クリーム色（背景） */
+  --cream-dark: #F5EBD9;
+  --brown: #5A3E2B;          /* 落ち着いた茶色 */
+  --brown-light: #8B6F52;
+  --accent-red: #C7442E;     /* 差し色の朱色 */
+  --accent-green: #6B8E4E;   /* 抹茶色 */
+  --shadow: rgba(90, 62, 43, 0.15);
+  --shadow-strong: rgba(90, 62, 43, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: var(--cream);
+  color: var(--brown);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* 和紙風テクスチャ背景 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(232, 131, 26, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(90, 62, 43, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================ */
+/* ヘッダー */
+/* ============================================ */
+header {
+  background: linear-gradient(135deg, #FFFBF5 0%, #FFF0DC 100%);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px double var(--primary);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.logo-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.logo-sub {
+  font-size: 0.7rem;
+  color: var(--brown-light);
+  letter-spacing: 0.2em;
+  display: block;
+  margin-top: -4px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--brown);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* ============================================ */
+/* ヒーローセクション */
+/* ============================================ */
+.hero {
+  position: relative;
+  padding: 5rem 2rem 6rem;
+  background: 
+    linear-gradient(135deg, rgba(255, 248, 240, 0.85) 0%, rgba(245, 235, 217, 0.9) 100%),
+    repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(232, 131, 26, 0.03) 20px, rgba(232, 131, 26, 0.03) 21px);
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '🍚';
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  font-size: 4rem;
+  opacity: 0.15;
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.hero::after {
+  content: '🍶';
+  position: absolute;
+  bottom: 15%;
+  right: 8%;
+  font-size: 4rem;
+  opacity: 0.15;
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.hero-tagline {
+  font-size: 0.9rem;
+  color: var(--primary);
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  color: var(--brown);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.hero h1 .highlight {
+  color: var(--primary);
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--brown-light);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.9;
+}
+
+.hero-scroll-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(232, 131, 26, 0.35);
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.hero-scroll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(232, 131, 26, 0.45);
+}
+
+.hero-scroll-btn i {
+  margin-left: 0.5rem;
+}
+
+/* ============================================ */
+/* 都道府県選択セクション */
+/* ============================================ */
+.prefecture-section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-title h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2rem;
+  color: var(--brown);
+  margin-bottom: 0.5rem;
+}
+
+.section-title h2 i {
+  color: var(--primary);
+  margin-right: 0.5rem;
+}
+
+.section-title p {
+  color: var(--brown-light);
+  font-size: 0.95rem;
+}
+
+.tab-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: white;
+  border: 2px solid var(--cream-dark);
+  color: var(--brown);
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-size: 0.9rem;
+}
+
+.tab-btn.active {
+  background: var(--brown);
+  color: white;
+  border-color: var(--brown);
+}
+
+.tab-btn:hover:not(.active) {
+  background: var(--cream-dark);
+}
+
+/* 地域別表示 */
+.region-container {
+  display: none;
+}
+
+.region-container.active {
+  display: block;
+  animation: fadeIn 0.5s;
+}
+
+.region-group {
+  margin-bottom: 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px var(--shadow);
+  border-left: 4px solid var(--primary);
+}
+
+.region-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.region-title i {
+  color: var(--primary);
+}
+
+.pref-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 0.5rem;
+}
+
+.pref-btn {
+  background: var(--cream);
+  border: 1.5px solid var(--cream-dark);
+  color: var(--brown);
+  padding: 0.6rem 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.pref-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.pref-btn.selected {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(232, 131, 26, 0.3);
+}
+
+/* 50音順表示 */
+.aiueo-container {
+  display: none;
+}
+
+.aiueo-container.active {
+  display: block;
+  animation: fadeIn 0.5s;
+}
+
+.aiueo-container select {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: block;
+  padding: 1rem;
+  border: 2px solid var(--cream-dark);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--brown);
+  background: white;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================ */
+/* 商品一覧セクション */
+/* ============================================ */
+.products-section {
+  padding: 3rem 2rem 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.current-pref-display {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #FFF8F0 0%, #FFEED9 100%);
+  border-radius: 15px;
+  border: 2px dashed var(--primary);
+}
+
+.current-pref-display .label {
+  color: var(--brown-light);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.3rem;
+}
+
+.current-pref-display .name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.8rem;
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.current-pref-display .name i {
+  color: var(--primary);
+  margin-right: 0.5rem;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid rgba(232, 131, 26, 0.1);
+  animation: cardAppear 0.6s ease backwards;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px var(--shadow-strong);
+}
+
+.product-image {
+  height: 180px;
+  background: linear-gradient(135deg, #FFF0DC 0%, #FFE0B8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255, 255, 255, 0.15) 15px, rgba(255, 255, 255, 0.15) 16px);
+}
+
+.product-image span {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.1));
+}
+
+.pref-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(90, 62, 43, 0.9);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+
+.popular-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent-red);
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.product-body {
+  padding: 1.2rem;
+}
+
+.product-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.15rem;
+  color: var(--brown);
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.product-comment {
+  font-size: 0.85rem;
+  color: var(--brown-light);
+  background: var(--cream);
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  position: relative;
+  line-height: 1.6;
+  border-left: 3px solid var(--primary);
+}
+
+.product-comment::before {
+  content: '\f10d';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--primary);
+  opacity: 0.3;
+  font-size: 0.7rem;
+  margin-right: 0.3rem;
+}
+
+.detail-btn {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.detail-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+.detail-btn i {
+  margin-left: 0.4rem;
+}
+
+/* ============================================ */
+/* モーダル */
+/* ============================================ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(90, 62, 43, 0.7);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s;
+}
+
+.modal {
+  background: var(--cream);
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--brown);
+  z-index: 2;
+  box-shadow: 0 3px 10px var(--shadow);
+  transition: all 0.3s;
+}
+
+.modal-close:hover {
+  background: var(--brown);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.modal-image {
+  height: 220px;
+  background: linear-gradient(135deg, #FFF0DC 0%, #FFDCA5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-image::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255, 255, 255, 0.15) 15px, rgba(255, 255, 255, 0.15) 16px);
+}
+
+.modal-image span {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(3px 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.modal-pref {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.modal-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.7rem;
+  color: var(--brown);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.modal-section {
+  margin-bottom: 1.5rem;
+}
+
+.modal-section h4 {
+  font-size: 0.85rem;
+  color: var(--brown);
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px dotted var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-section h4 i {
+  color: var(--primary);
+}
+
+.modal-section p {
+  color: var(--brown);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.modal-story {
+  background: white;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-red);
+  font-style: italic;
+  color: var(--brown-light);
+  font-size: 0.9rem;
+}
+
+.buy-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  color: white;
+}
+
+.buy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.buy-btn.amazon {
+  background: linear-gradient(135deg, #FF9900 0%, #FF6600 100%);
+}
+
+.buy-btn.rakuten {
+  background: linear-gradient(135deg, #BF0000 0%, #8B0000 100%);
+}
+
+.buy-btn.official {
+  background: linear-gradient(135deg, var(--brown) 0%, #3E2818 100%);
+}
+
+/* ============================================ */
+/* フッター */
+/* ============================================ */
+footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 3rem 2rem 1.5rem;
+  text-align: center;
+  margin-top: 4rem;
+}
+
+footer .footer-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+footer .footer-message {
+  font-size: 0.9rem;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+  opacity: 0.85;
+  line-height: 1.9;
+}
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+footer .footer-links a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+footer .footer-links a:hover {
+  opacity: 1;
+}
+
+footer .copyright {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================ */
+/* レスポンシブ */
+/* ============================================ */
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero { padding: 3rem 1.5rem 4rem; }
+  nav ul { gap: 1rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .header-inner { flex-direction: column; text-align: center; }
+  .logo { font-size: 1.5rem; }
+  nav ul { justify-content: center; }
+  .hero h1 { font-size: 1.6rem; }
+  .modal-body { padding: 1.5rem; }
+  .modal-name { font-size: 1.4rem; }
+  .prefecture-section { padding: 3rem 1rem; }
+  .products-section { padding: 2rem 1rem 4rem; }
+}
+
+/* 商品グリッドのアニメーション用ディレイ */
+.product-card:nth-child(1) { animation-delay: 0.05s; }
+.product-card:nth-child(2) { animation-delay: 0.1s; }
+.product-card:nth-child(3) { animation-delay: 0.15s; }
+.product-card:nth-child(4) { animation-delay: 0.2s; }
+.product-card:nth-child(5) { animation-delay: 0.25s; }
+.product-card:nth-child(6) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- ヘッダー -->
+<!-- ============================================ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <i class="fas fa-torii-gate logo-icon"></i>
+      <div>
+        帰郷グルメ
+        <span class="logo-sub">KIKYO GOURMET</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#hero"><i class="fas fa-home"></i> ホーム</a></li>
+        <li><a href="#select"><i class="fas fa-map"></i> 都道府県から探す</a></li>
+        <li><a href="#products"><i class="fas fa-utensils"></i> 人気グルメ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================ -->
+<!-- ヒーローセクション -->
+<!-- ============================================ -->
+<section class="hero" id="hero">
+  <p class="hero-tagline">— WELCOME HOME —</p>
+  <h1>あなたの<span class="highlight">故郷（ふるさと）の味</span>、<br>覚えてる？</h1>
+  <p class="hero-desc">
+    上京してから、何年経ちましたか？<br>
+    ふとした時に、無性に食べたくなるあの味。<br>
+    都会のスーパーには並ばない、地元だけの「本物」を、あなたのもとへ。
+  </p>
+  <button class="hero-scroll-btn" onclick="document.getElementById('select').scrollIntoView({behavior:'smooth'})">
+    故郷を探しに行く<i class="fas fa-arrow-down"></i>
+  </button>
+</section>
+
+<!-- ============================================ -->
+<!-- 都道府県選択セクション -->
+<!-- ============================================ -->
+<section class="prefecture-section" id="select">
+  <div class="section-title">
+    <h2><i class="fas fa-map-marked-alt"></i>都道府県を選ぶ</h2>
+    <p>あなたの故郷はどこですか？地域から、または50音順から探せます</p>
+  </div>
+
+  <div class="tab-switcher">
+    <button class="tab-btn active" data-tab="region"><i class="fas fa-map"></i> 地域別</button>
+    <button class="tab-btn" data-tab="aiueo"><i class="fas fa-sort-alpha-down"></i> 50音順</button>
+  </div>
+
+  <!-- 地域別選択 -->
+  <div class="region-container active" id="region-container">
+    <!-- 地域別ボタンはJSで生成 -->
+  </div>
+
+  <!-- 50音順選択 -->
+  <div class="aiueo-container" id="aiueo-container">
+    <select id="pref-select">
+      <option value="popular">-- 都道府県を選んでください --</option>
+      <!-- JSで生成 -->
+    </select>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 商品一覧セクション -->
+<!-- ============================================ -->
+<section class="products-section" id="products">
+  <div class="current-pref-display" id="current-pref">
+    <div class="label">NOW SHOWING</div>
+    <div class="name"><i class="fas fa-star"></i>人気のご当地グルメ TOP6</div>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <!-- JSで商品カードを生成 -->
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- モーダル -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+    <div class="modal-image"><span id="modal-emoji">🍚</span></div>
+    <div class="modal-body">
+      <div class="modal-pref" id="modal-pref">HOKKAIDO</div>
+      <h3 class="modal-name" id="modal-name">商品名</h3>
+      
+      <div class="modal-section">
+        <h4><i class="fas fa-book-open"></i>商品について</h4>
+        <p id="modal-desc">説明文</p>
+      </div>
+      
+      <div class="modal-section">
+        <h4><i class="fas fa-heart"></i>地元民の声</h4>
+        <div class="modal-story" id="modal-story">「懐かしい味です」</div>
+      </div>
+      
+      <div class="modal-section">
+        <h4><i class="fas fa-lightbulb"></i>おすすめポイント</h4>
+        <p id="modal-point">ポイント</p>
+      </div>
+
+      <div class="buy-buttons">
+        <a href="#" class="buy-btn amazon" id="btn-amazon" target="_blank">
+          <i class="fab fa-amazon"></i> Amazonで購入する
+        </a>
+        <a href="#" class="buy-btn rakuten" id="btn-rakuten" target="_blank">
+          <i class="fas fa-shopping-cart"></i> 楽天市場で購入する
+        </a>
+        <a href="#" class="buy-btn official" id="btn-official" target="_blank">
+          <i class="fas fa-store"></i> 公式通販サイトへ
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- フッター -->
+<!-- ============================================ -->
+<footer>
+  <div class="footer-logo"><i class="fas fa-torii-gate"></i> 帰郷グルメ</div>
+  <p class="footer-message">
+    「都会にはない、地元だけの味」を、あなたのもとへ。<br>
+    日本全国47都道府県の"本物"を、これからも大切に届けていきます。
+  </p>
+  <div class="footer-links">
+    <a href="#">サイトについて</a>
+    <a href="#">お問い合わせ</a>
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">運営会社</a>
+  </div>
+  <div class="copyright">© 2026 帰郷グルメ（KIKYO GOURMET） All Rights Reserved.</div>
+</footer>
+
+<script>
+/* ============================================ */
+/* カスタマイズ箇所③：商品データ                  */
+/* 各県の商品データ。実際の商品名を反映しています   */
+/* ============================================ */
+
+const regionData = {
+  '北海道・東北': ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県'],
+  '関東': ['茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県'],
+  '中部': ['新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県', '岐阜県', '静岡県', '愛知県'],
+  '近畿': ['三重県', '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県'],
+  '中国': ['鳥取県', '島根県', '岡山県', '広島県', '山口県'],
+  '四国': ['徳島県', '香川県', '愛媛県', '高知県'],
+  '九州・沖縄': ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県']
+};
+
+const regionIcons = {
+  '北海道・東北': 'fa-snowflake',
+  '関東': 'fa-city',
+  '中部': 'fa-mountain',
+  '近畿': 'fa-torii-gate',
+  '中国': 'fa-water',
+  '四国': 'fa-fish',
+  '九州・沖縄': 'fa-sun'
+};
+
+const products = {
+  '北海道': [
+    { name: 'ジンギスカン缶詰（ベル食品）', emoji: '🥩', comment: '運動会の翌日、家中がジンギスカンの匂いで目覚めるのが最高だった', desc: 'ベル食品の「成吉思汗のタレ」と共に楽しむ、道民のソウルフード。羊肉の香ばしさとタレの絡みが絶妙。', story: '花見も運動会も卒業式も、なにかあるとジンギスカン。上京してから「え、みんなやらないの!?」って衝撃だった。', point: '道民の家庭には必ずあるベルのタレ。缶詰なら常温保存可能で、いつでも故郷の味を再現できます。' },
+    { name: '六花亭 マルセイバターサンド', emoji: '🍪', comment: '実家に帰った時、母がお茶と一緒に必ず出してくれる', desc: 'ホワイトチョコと大粒レーズン、北海道産バターを合わせた濃厚クリームをビスケットでサンド。1977年の発売以来、変わらぬ味。', story: '空港でお土産に買うと、必ず「あ、六花亭ね」って一目置かれる。北海道民のプライド。', point: '北海道銘菓の代表格。冷やして食べるとバタークリームがより濃厚に感じられます。' },
+    { name: '白い恋人（石屋製菓）', emoji: '🍫', comment: 'お土産と言えばコレ。でも道民は意外と自分では買わない', desc: 'ラング・ド・シャクッキーで、ホワイトチョコレートをサンドした北海道銘菓の頂点。1976年発売のロングセラー。', story: '道外の友人に「白い恋人買ってきて」ってよく言われる。道民あるある。', point: 'サクサク食感と口どけの良いホワイトチョコのハーモニー。冷蔵庫で少し冷やすのがおすすめ。' },
+    { name: '柳月 三方六', emoji: '🎂', comment: 'なんで東京のスーパーには売ってないの!?って思う王道', desc: '白樺の木肌を模したバウムクーヘン。ホワイトチョコとミルクチョコがかかっており、しっとりとした食感が特徴。', story: '子供の頃、法事や来客のたびに三方六の切れ端が食卓に。あの切れ端が一番好きだった。', point: '「切れ端」バージョンは公式サイトで販売。お徳用で人気です。' },
+    { name: '花畑牧場 生キャラメル', emoji: '🍯', comment: '一時ブームだったけど、今もひっそりファンが多い', desc: '十勝の生乳をたっぷり使った、口の中でとろける生キャラメル。芳醇なミルクの香りが特徴。', story: '一度ブームになった後、地元では「やっぱり美味しいよね」と定番化。', point: '冷蔵保存で、口に入れた瞬間にとろけるのがベストな食べ方。' }
+  ],
+  '青森県': [
+    { name: 'ラグノオ 気になるリンゴ', emoji: '🍎', comment: '実家帰ると必ず冷蔵庫にある。丸ごとリンゴが贅沢すぎ', desc: '青森県産の紅玉りんごを丸ごと1個シロップ漬けにし、しっとりパイ生地で包んだ弘前銘菓。', story: '青森駅や新青森駅で必ず売ってる。上京してから「あの丸ごとリンゴ食べたい」って禁断症状が出る。', point: '半分にカットすると断面が美しく、写真映えも◎。冷やして食べると絶品。' },
+    { name: 'せんべい汁（八戸屋）', emoji: '🍲', comment: '冬の食卓に必ず登場。せんべいが汁を吸うのがたまらない', desc: '南部せんべいを鍋に割り入れて煮込む、八戸の郷土料理。醤油ベースの出汁とせんべいの相性が抜群。', story: 'B-1グランプリで有名になったけど、地元民は昔から普通に食べてる家庭料理。', point: '専用の「かやきせんべい」を使うのが本場流。汁を吸ってもコシが残ります。' },
+    { name: 'いちご煮缶詰（味の加久の屋）', emoji: '🥫', comment: 'お盆やお正月の贅沢。ウニとアワビの吸い物', desc: '八戸市の郷土料理。ウニとアワビを使った潮汁で、乳白色の汁に浮かぶウニが野いちごに見えることが名前の由来。', story: '結婚式や特別な日に必ず出てくる、青森県民のハレの日の味。', point: '缶詰1つで2〜3人分。炊き込みご飯にしても絶品です。' },
+    { name: '南部せんべい（巖手屋・小松製菓）', emoji: '🥮', comment: 'おやつと言えばこれ。ゴマかピーナッツで派閥がある', desc: '南部地方の伝統的な焼き菓子。小麦粉を練って型で焼いた素朴な味わい。ゴマ、ピーナッツ、りんご味などバリエーション豊富。', story: 'こたつでみかん食べながら南部せんべい。青森の冬の定番風景。', point: '「豆せんべい」と「胡麻せんべい」が2大定番。パリパリ食感がクセになります。' },
+    { name: 'アップルパイ（青森県産りんご使用）', emoji: '🥧', comment: '弘前のアップルパイ食べ比べは県民の誇り', desc: '弘前市を中心に40店舗以上でアップルパイが販売される「アップルパイの街」。それぞれの店で個性が異なる。', story: '弘前公園の桜と一緒に食べるアップルパイは格別。', point: '「アップルパイガイドマップ」も存在。冷凍便で取り寄せ可能な店も多い。' }
+  ],
+  '岩手県': [
+    { name: '福田パン', emoji: '🥖', comment: '朝は必ず福田パン。あんバターが小学生からの定番', desc: '盛岡市民のソウルフード。コッペパンに好きな具材を挟んでくれる、創業70年以上の老舗パン店。', story: '盛岡出身と分かると「福田パン食べた!?」と必ず聞かれる。上京してからも通販で取り寄せる。', point: 'あんバター、ピーナッツ、コロッケなど組み合わせは無限。冷凍保存可能。' },
+    { name: '盛岡冷麺（ぴょんぴょん舎・戸田久）', emoji: '🍜', comment: '夏になると無性に食べたくなる、あのコシとキムチ', desc: '弾力のある麺と、牛骨ベースの澄んだスープ、キムチと梨などのフルーツが特徴の盛岡三大麺の一つ。', story: '焼肉の〆は絶対に冷麺。東京の焼肉屋で「冷麺ください」って言うと違うのが出てきて絶望。', point: '戸田久の「盛岡冷麺」は全国のスーパーでも見かけるが、本場の味は格別。' },
+    { name: 'じゃじゃ麺（白龍・戸田久即席）', emoji: '🍝', comment: '食べ終わりに「ちいたんたん」を作るまでがセット', desc: '平打ちの温かい麺に肉味噌ときゅうり、ねぎをのせて食べる盛岡名物。食後は皿に生卵を入れてスープを作る「ちいたんたん」が定番。', story: '「ちいたんたん」の作法を上京先の友達に説明すると「え、そんな食べ方するの!?」って驚かれる。', point: '白龍（パイロン）が元祖。混ぜて食べるほど味が馴染みます。' },
+    { name: 'わんこそば体験セット', emoji: '🍜', comment: '観光客より地元民の方が実は経験少ない', desc: '「はい、じゃんじゃん」の掛け声で次々とそばを椀に入れる、岩手を代表する食体験。', story: '成人式とか特別な時にしか食べない、県民にとっても「非日常」の味。', point: '家庭用セットは薬味10種類付きで、パーティー用にも最適。' },
+    { name: '南部せんべい（岩手版・巌手屋）', emoji: '🥮', comment: '青森と岩手で微妙に違う。地元民ならわかる', desc: '岩手の南部せんべいは、ふちの「みみ」まで香ばしいのが特徴。ピーナッツ、ごま、りんごなど種類豊富。', story: 'こたつのお供と言えばこれ。祖父母の家に必ずあった。', point: '「巌手屋（がんてや）」の南部せんべいは全国的に有名。' }
+  ],
+  '宮城県': [
+    { name: '萩の月（菓匠三全）', emoji: '🌕', comment: '仙台土産の絶対王者。誰にあげても喜ばれる', desc: 'ふわふわのカステラ生地で、まろやかなカスタードクリームを包んだ仙台銘菓。1979年の発売以来、変わらぬ人気。', story: '上京してから久々に食べると、涙が出るほど美味しい。冷やして食べる派と常温派で分かれる。', point: '冷凍しても美味しい。半解凍でアイス感覚で食べるのが通の楽しみ方。' },
+    { name: '牛タンレトルト（利久・喜助）', emoji: '🥩', comment: '仙台駅の牛タン通りが恋しい。もう普通の焼肉じゃ満足できない', desc: '仙台名物の牛タン焼きをレトルトで再現。分厚い牛タンの食感と塩味が本場の味。', story: '就職して初めて上京した時、東京の牛タンの薄さにショックを受けた。', point: 'レトルトを湯煎して麦飯とテールスープを添えれば、仙台の定食が再現できます。' },
+    { name: 'ずんだ餅（玉澤総本店）', emoji: '🫘', comment: '枝豆の緑色を見るだけでホッとする、夏の思い出の味', desc: '茹でた枝豆をすり潰し、砂糖と塩で味付けした「ずんだ」を餅にまとわせた宮城の郷土菓子。', story: '夏休みに祖母の家で食べたずんだ餅の味は、一生忘れられない。', point: 'ずんだシェイクは仙台駅で大人気。餅バージョンは通販で冷凍取り寄せ可能。' },
+    { name: '笹かまぼこ（鐘崎・阿部蒲鉾店）', emoji: '🎋', comment: '晩酌のお供。焼くと香ばしさが倍増する', desc: '笹の葉の形をした宮城名物のかまぼこ。プリプリとした食感と、魚の旨味が凝縮された味わい。', story: '仙台の駅弁には必ず入ってる。冷凍で送ってくれる祖母に感謝。', point: '軽く炙って、わさび醤油で食べるのが宮城流。日本酒との相性抜群。' },
+    { name: '仙台味噌（仙台味噌醤油）', emoji: '🥣', comment: '実家の味噌汁は絶対にこれじゃないと', desc: '400年の歴史を持つ、辛口の赤味噌。伊達政宗が始めた「御塩噌蔵」が起源。', story: '東京の味噌汁を飲むと「甘い！」って感じる。仙台味噌の塩気が恋しい。', point: '長期熟成で旨味が凝縮。焼きおにぎりに塗って焼くと絶品です。' }
+  ],
+  '秋田県': [
+    { name: 'きりたんぽ鍋セット', emoji: '🍢', comment: '冬に食べないと1年終わらない気がする', desc: '炊いたご飯を潰して棒に巻きつけ、焼いた「きりたんぽ」を比内地鶏の出汁で煮込む秋田の郷土鍋。', story: '家族で囲むきりたんぽ鍋は、秋田の冬の風物詩。上京してから一度も本物を食べていない。', point: '比内地鶏のスープが決め手。セリとまいたけを忘れずに！' },
+    { name: 'いぶりがっこ（雄勝野きむらや）', emoji: '🥒', comment: 'クリームチーズと合わせるのが最近の流行り', desc: '大根を燻製にしてから漬け込んだ、秋田の伝統的な漬物。パリッとした食感と燻製の香りが特徴。', story: 'おばあちゃんが漬けたいぶりがっこの味が忘れられない。市販品でも十分美味しいけど。', point: 'クリームチーズと合わせて洋風おつまみに。日本酒にもワインにも合います。' },
+    { name: '金萬（きんまん）', emoji: '🥐', comment: '秋田駅のアレ。「28個食べられるかな♪」のCM', desc: '白あんをカステラ生地で包んだ、秋田駅名物のお菓子。「28個食べられるかな」のCMソングでおなじみ。', story: '秋田県民なら誰でも歌える金萬のCMソング。上京すると誰も知らなくて悲しい。', point: '駅で買うのが基本。1個から購入可能で、お土産に最適。' },
+    { name: '稲庭うどん（佐藤養助商店）', emoji: '🍜', comment: 'そうめんとは違う、この細さと喉ごしよ', desc: '手延べで作られる細い干しうどん。日本三大うどんの一つで、350年の歴史を持つ。', story: 'お中元やお歳暮でよく貰う、ちょっとしたご馳走。冷たくして食べるのが好き。', point: 'つけ汁は「ごま醤油」が本場流。夏は冷やしで、冬は温かい「にゅうめん」風でも。' },
+    { name: 'ババヘラアイス', emoji: '🍦', comment: '国道沿いのおばちゃんが作ってくれる、夏の記憶', desc: '秋田の夏の風物詩。ババ（おばちゃん）がヘラで盛るアイス。バラの花の形に盛られる。', story: '海水浴の帰りに国道で見つけると絶対買う。あの黄色とピンクの色合い。', point: '通販ではカップ入りで販売。あのシャリシャリ食感が再現されています。' }
+  ],
+  '山形県': [
+    { name: '芋煮缶詰（山形芋煮会）', emoji: '🍲', comment: '秋になると河原で芋煮会。上京してからのロスがヤバい', desc: '里芋、牛肉、こんにゃく、ねぎを醤油ベースで煮込む山形の郷土料理。秋の「芋煮会」は県民行事。', story: '9月になると河原がずらっと芋煮会。あの匂いが恋しくてたまらない。', point: '山形県内では日本一の芋煮会が毎年開催。缶詰でも本場の味が楽しめます。' },
+    { name: 'だし（山形の郷土料理）', emoji: '🥗', comment: '夏はご飯にかけて食べる。これがないと夏が越せない', desc: 'きゅうり、なす、みょうが、しそなどを細かく刻んで醤油で和えた山形の郷土料理。ご飯や豆腐にかけて食べる。', story: '暑くて食欲がない夏の日、母が作ってくれる「だし」だけで丼2杯いける。', point: '市販品もあるが、家庭で作るのが一番。冷奴、そうめん、ご飯に。' },
+    { name: 'さくらんぼ（佐藤錦・紅秀峰）加工品', emoji: '🍒', comment: '本物のさくらんぼは高すぎて、ゼリーで我慢', desc: '山形県は全国のさくらんぼの約70%を生産。特に佐藤錦は「赤いダイヤ」と呼ばれる高級品種。', story: '実家の庭になってるさくらんぼを食べ放題だった贅沢な子供時代。', point: 'ゼリーやジャム、コンポートなど加工品なら気軽に楽しめます。' },
+    { name: '米沢牛レトルトカレー', emoji: '🍛', comment: '正月に食べる米沢牛のすき焼きの味が忘れられない', desc: '日本三大和牛の一つ、米沢牛を使った贅沢なレトルトカレー。とろける肉の旨味が凝縮。', story: '米沢の親戚から届く米沢牛は、家族全員が楽しみにしていた特別な味。', point: 'レトルトでも米沢牛の風味は本格的。特別な日のご褒美に。' },
+    { name: 'おみ漬け（青菜漬け）', emoji: '🥬', comment: 'これをご飯に乗せるだけで無限にご飯が食べられる', desc: '山形青菜を細かく刻んで漬け込んだ郷土漬物。ピリッとした辛味とシャキシャキ食感が特徴。', story: '祖母の家で必ず出てきた、しょっぱくて美味しい漬物。', point: 'ご飯のお供に最高。おにぎりの具にしても絶品です。' }
+  ],
+  '福島県': [
+    { name: 'ままどおる（三万石）', emoji: '🍼', comment: '福島土産と言えばこれ。ミルク味の優しい甘さ', desc: 'ミルク風味の白餡を、しっとりとした洋風生地で包んだ福島銘菓。1967年発売のロングセラー。', story: '祖父母の家に行くと必ずあった。今でも実家に帰るとお茶請けに出てくる。', point: '常温保存可能で日持ちも良い。個包装でお茶請けやお土産に最適。' },
+    { name: '喜多方ラーメン（河京・満古登食品）', emoji: '🍜', comment: '朝ラー文化。土日の朝はラーメン屋に並ぶのが福島流', desc: '太めの平打ち縮れ麺と、あっさりした醤油スープが特徴の福島県喜多方市のご当地ラーメン。', story: '喜多方では朝から行列ができる「朝ラー」文化。上京してから一度も朝ラーできない。', point: '生麺タイプの取り寄せなら本場の味を再現可能。チャーシューをたっぷりで！' },
+    { name: 'いかにんじん', emoji: '🥕', comment: 'お正月といえばこれ。しょっぱくて甘くて後を引く', desc: 'するめいかと人参を、醤油、みりん、酒で和えた福島の郷土料理。お正月の定番料理。', story: '大晦日に母が仕込んで、三が日でどんどん味が染みていくのが楽しみだった。', point: 'ご飯にもお酒のあてにも。日持ちがするので作り置きに最適。' },
+    { name: '会津味噌ラーメン', emoji: '🍜', comment: '喜多方と並ぶ会津のソウルフード', desc: '会津の伝統的な会津味噌を使った味噌ラーメン。コクがありながらもすっきりした味わい。', story: '雪深い会津の冬に食べる味噌ラーメンは、体の芯から温まる。', point: '会津味噌の深いコクが特徴。バターを乗せても美味しい。' },
+    { name: '桃加工品（あかつき・美味しんぼ産地）', emoji: '🍑', comment: 'ふくしまの桃は本当に日本一。他の桃じゃ物足りない', desc: '福島県は桃の生産量全国2位。「あかつき」は特に人気の品種で、甘みと香りが強い。', story: '夏になると近所から桃を貰いすぎて、冷凍庫がパンパンになる贅沢。', point: 'ジャム、ゼリー、コンポートなど加工品も豊富。桃のリキュールもおすすめ。' }
+  ],
+  '茨城県': [
+    { name: '水戸納豆（おかめ納豆・天狗納豆）', emoji: '🫘', comment: '朝食は納豆かけご飯が絶対。粒の大きさにこだわりがある', desc: '茨城県水戸市の代表的な特産品。藁で包まれた伝統的な納豆から、大粒・小粒・ひきわりまで種類豊富。', story: '茨城県民は納豆に対して謎のプライドがある。「これ本場じゃないな」ってすぐわかる。', point: '天狗納豆の藁納豆は贈答品としても人気。粘り気と豆の食感が本物。' },
+    { name: '干し芋（紅はるか・玉豊）', emoji: '🍠', comment: '冬のおやつと言えばこれ。トースターで炙ると絶品', desc: '茨城県は干し芋の生産量全国1位。ねっとりとした甘さと、しっとりとした食感が特徴。', story: '冬のこたつで干し芋を炙って食べるのが、茨城の子供時代の記憶。', point: '「紅はるか」は特に糖度が高く人気。トースターで軽く炙ると香ばしさアップ。' },
+    { name: 'あんこう鍋レトルト', emoji: '🍲', comment: '冬の北茨城の味。あんきもの濃厚さがたまらない', desc: '茨城県北部の名物、あんこう鍋。あんこうの七つ道具を使った、コラーゲンたっぷりの鍋料理。', story: '大洗や北茨城の海沿いで食べるあんこう鍋は、冬の贅沢。', point: 'あん肝入りの本格派。〆の雑炊まで楽しめます。' },
+    { name: '梅干し（水戸偕楽園）', emoji: '🍈', comment: '偕楽園の梅祭りは春の風物詩', desc: '水戸偕楽園は日本三名園の一つ。梅の名所として有名で、梅干しや梅酒も名産品。', story: '梅祭りに行くと必ず梅の加工品を買って帰る。', point: '肉厚で酸味の強い伝統的な梅干し。お茶漬けに最適。' },
+    { name: 'メロン加工品（茨城メロン）', emoji: '🍈', comment: '茨城のメロン生産量は日本一なんです（自慢）', desc: '茨城県はメロン生産量全国1位。「アンデスメロン」「タカミメロン」など品種多数。', story: '夏になるとメロンが箱で届く。茨城県民の贅沢な夏。', point: 'メロンゼリー、シャーベット、リキュールなど加工品も充実。' }
+  ],
+  '栃木県': [
+    { name: '宇都宮餃子（正嗣・みんみん冷凍）', emoji: '🥟', comment: '週末は家族で餃子。宇都宮民は餃子を「主食」と考える', desc: '宇都宮市は餃子消費量日本一を誇る。皮が薄めで野菜たっぷり、あっさりとした味わいが特徴。', story: '実家では餃子が主食。ご飯と餃子とビール、これが正義。', point: '正嗣（まさし）の冷凍餃子は宇都宮民のソウルフード。焼き方の説明書付き。' },
+    { name: 'レモン牛乳（栃木乳業）', emoji: '🥛', comment: '給食で毎日飲んでた。あの黄色い牛乳', desc: 'レモン果汁は入っていないのに「レモン風味」。栃木県民のソウルドリンクで、給食にも登場。', story: '「え、レモン牛乳って栃木だけなの!?」上京して初めて知る衝撃の事実。', point: 'キャンディー、プリン、パンなど派生商品も豊富。栃木限定販売が多い。' },
+    { name: 'いちご（とちおとめ・スカイベリー）加工品', emoji: '🍓', comment: 'とちおとめは冬の贅沢。ハウスの中は真っ赤', desc: '栃木県はいちご生産量日本一。「とちおとめ」「スカイベリー」など高級ブランドが揃う。', story: 'いちご狩りに行くと満腹になる、栃木の子供の特権。', point: 'ジャム、ゼリー、リキュール、ドライフルーツなど加工品も充実。' },
+    { name: 'しもつかれ', emoji: '🥣', comment: '好き嫌いが極端。地元民でも食べられない人がいる幻の郷土料理', desc: '節分の翌日に作る栃木の郷土料理。鮭の頭、大豆、大根、酒粕を煮込んだ独特の見た目と味。', story: '見た目で判断される料理No.1。でも慣れると美味しい、はず。', point: '「7軒のしもつかれを食べると病気にならない」という言い伝えも。' },
+    { name: 'かんぴょう（栃木産）', emoji: '🎋', comment: '巻き寿司の中に入ってるあれ。実は栃木が9割', desc: '栃木県はかんぴょう生産量全国1位で、シェア約98%。夕顔の実から作られる伝統食材。', story: '実家では自家製かんぴょうを乾かす夏の風景があった。', point: '巻き寿司や煮物に。うどんの具にしても美味しい。' }
+  ],
+  '群馬県': [
+    { name: '焼きまんじゅう（原嶋屋・忠治茶屋）', emoji: '🍡', comment: '味噌ダレの匂いだけで実家を思い出す', desc: '素まんじゅうを串に刺し、甘辛い味噌ダレを塗って焼いた群馬の郷土菓子。', story: 'お祭りの屋台と言えば焼きまんじゅう。あの香ばしい匂いが群馬の記憶。', point: '通販では真空パックで販売。フライパンで温めるだけで本場の味に。' },
+    { name: 'こんにゃく（下仁田こんにゃく）', emoji: '⬛', comment: 'こんにゃくパークは県外の人に自慢したい観光地', desc: '群馬県はこんにゃく芋の生産量全国1位。シェア90%以上を誇る。刺身こんにゃくが特に有名。', story: '給食にも登場する「こんにゃく」。群馬県民のソウルフード。', point: '刺身こんにゃくは酢味噌で。ゼロカロリーでダイエットにも。' },
+    { name: '下仁田ネギ加工品', emoji: '🧅', comment: '殿様ねぎと呼ばれる高級品。焼くだけで甘い', desc: '下仁田町でしか栽培できない、太くて短いネギ。加熱すると驚くほど甘くなる。', story: '11月〜1月の旬の時期、実家からダンボールで送られてくる。', point: 'ネギ油、ドレッシング、佃煮など加工品も人気。焼きネギが最高。' },
+    { name: '峠の釜めし（おぎのや）', emoji: '🍚', comment: '横川駅の思い出。あの益子焼の器を実家で再利用', desc: '横川駅の駅弁として1958年から愛される、益子焼の釜に入った駅弁。9種類の具材が絶妙。', story: '家に「峠の釜めし」の器が10個以上ある家庭は群馬県民あるある。', point: '駅弁通販でも購入可能。器は植木鉢としても使えます。' },
+    { name: 'ぐんまちゃんパスタソース', emoji: '🍝', comment: 'ぐんまちゃん、ゆるキャラグランプリ王者', desc: '群馬県のマスコット「ぐんまちゃん」パッケージのご当地パスタソース。県産食材使用。', story: 'ぐんまちゃんを見ると帰省したくなる、群馬県民の心の友。', point: 'キャラクター商品ながら味は本格的。県産食材を使用。' }
+  ],
+  '埼玉県': [
+    { name: '草加せんべい（山香煎餅本舗）', emoji: '🥮', comment: 'おばあちゃんちの匂い。醤油の焦げた香ばしさ', desc: '埼玉県草加市発祥の醤油煎餅。硬めの食感と香ばしい醤油の香りが特徴。江戸時代から続く伝統。', story: '実家に帰ると必ず草加せんべいがある。硬いのに止まらない。', point: '手焼きの本格派から食べやすい柔らかタイプまで。お茶請けの定番。' },
+    { name: '十万石まんじゅう（十万石ふくさや）', emoji: '🍡', comment: '「うまい、うますぎる」のCMは埼玉県民の共通言語', desc: 'つくね芋を使った皮で漉し餡を包んだ、埼玉銘菓。行田市の名物。', story: '「うまい、うますぎる♪」のCMを歌える人は埼玉県民確定。', point: 'こしあんの上品な甘さ。上品な和菓子でお茶請けに最適。' },
+    { name: '芋ようかん（川越いも）', emoji: '🍠', comment: '川越の観光地で必ず食べるやつ', desc: '川越の名物、さつまいもを使った芋ようかん。素朴で優しい甘さが特徴。', story: '小江戸川越に遊びに行くと、必ずお土産に芋ようかん。', point: 'さつまいもの自然な甘さ。冷やして食べると格別。' },
+    { name: 'ゼリーフライ（行田名物）', emoji: '🥔', comment: '行田市民のソウルフード。ゼリーじゃないよ', desc: 'おからとじゃがいもをコロッケ状にして揚げ、ソースにくぐらせた行田市の郷土料理。「銭富来（ぜにふらい）」が語源。', story: '行田市民以外はほぼ知らない、幻のB級グルメ。', point: '揚げたてを頬張るのが本場流。ソースは特製の甘辛ソース。' },
+    { name: 'かてめし（秩父地方）', emoji: '🍚', comment: '秩父のおばあちゃんの味。素朴で優しい', desc: '秩父地方の郷土料理で、ご飯に季節の野菜を混ぜ込んだ混ぜご飯。', story: 'お盆に秩父の親戚の家に行くと必ず出てくる、山の味。', point: 'ごぼう、人参、油揚げなど具沢山。素朴な優しい味わい。' }
+  ],
+  '千葉県': [
+    { name: 'ピーナッツせんべい（八街産落花生）', emoji: '🥜', comment: '実家の茶請けと言えばこれ。落花生の香ばしさが違う', desc: '千葉県は落花生生産量全国1位。八街市を中心に、高品質な落花生を使ったせんべいが名物。', story: '来客のお茶請けに必ず出す、千葉の常識。他県では意外と珍しいらしい。', point: '「Qなっつ」「千葉半立」など品種指定の商品がおすすめ。' },
+    { name: 'イワシ缶（銚子漁港）', emoji: '🐟', comment: '銚子の漁港で食べたイワシの味が忘れられない', desc: '銚子港はイワシの水揚げ量が多い漁港。新鮮なイワシを使った缶詰が名物。', story: '銚子出身の友達の実家に行くと、イワシ料理のフルコースが出てきて感動した。', point: '味噌煮、蒲焼き、水煮など種類豊富。ご飯のお供に最高。' },
+    { name: 'さば缶（銚子・房総産）', emoji: '🐟', comment: '磯の香りが違う、千葉のさば缶は', desc: '房総半島沖で獲れた新鮮なさばを使った缶詰。脂の乗った肉厚のさばが特徴。', story: '実家では朝食にさば缶を焼いて出してくれた。', point: '味噌煮も水煮も美味しい。パスタや炊き込みご飯にアレンジ可能。' },
+    { name: 'びわゼリー（南房総びわ）', emoji: '🍑', comment: '房総のびわは日本一。夏の贈答品と言えばこれ', desc: '南房総市はびわの産地として有名。「房州びわ」は皇室にも献上される高級品。', story: '5月〜6月の旬の時期、南房総に行くとびわ狩りができる。', point: 'びわゼリー、コンポート、リキュールなど。上品な甘さが特徴。' },
+    { name: '房総はちみつ・スイーツ', emoji: '🍯', comment: '花摘み・いちご狩り・びわ狩り、千葉は観光農園天国', desc: '温暖な気候の房総半島は、はちみつやフルーツの産地。地元の花から採れる純粋はちみつは絶品。', story: '春の房総ドライブは、いちご狩り＆はちみつ購入が定番。', point: '菜の花はちみつは千葉ならでは。パンやヨーグルトに。' }
+  ],
+  '東京都': [
+    { name: '東京ばな奈（グレープストーン）', emoji: '🍌', comment: '実家では「東京土産＝東京ばな奈」で認識されてる', desc: 'バナナ風味のカスタードクリームをふわふわのスポンジで包んだ、東京土産の代表格。1991年発売。', story: '田舎の親戚に持って帰ると絶対に喜ばれる、鉄板のお土産。', point: '色んなバリエーションがあるが、王道の「東京ばな奈」が一番人気。' },
+    { name: '人形焼（重盛永信堂・板倉屋）', emoji: '🐡', comment: '浅草の観光の締めに必ず買う、あんこがぎっしり', desc: '浅草・日本橋の名物。カステラ生地の中に餡を詰めた焼き菓子。七福神やひょっとこの形が可愛い。', story: '浅草観光の帰りに必ず買う、江戸の味。', point: '出来立てを買うのが一番。冷めても美味しい。' },
+    { name: '深川めし（レトルト）', emoji: '🍚', comment: '江戸前の味。あさりの旨味が凝縮', desc: 'あさりとネギを味噌や醤油で煮込んで、ご飯にかけた江戸の漁師町・深川の郷土料理。', story: '東京生まれの祖父がよく作ってくれた、江戸の味。', point: 'レトルトなら手軽に江戸の味を再現。おにぎりにしても美味しい。' },
+    { name: '玉子焼き（築地・つきぢ田村）', emoji: '🍳', comment: '出汁巻きの上品な甘さ、江戸前の技', desc: '築地の老舗が作る、ふわふわで上品な甘さの玉子焼き。江戸前寿司の名脇役。', story: '築地の食べ歩きで必ず買う、あの熱々の玉子焼き。', point: '冷やしても美味しい。日本酒のあてにも最高。' },
+    { name: '雷おこし（常盤堂雷おこし本舗）', emoji: '⚡', comment: '浅草寺で食べたあの味、パリパリの食感', desc: '浅草寺の雷門にちなんだ、江戸時代から続く伝統菓子。米菓を水飴で固めた素朴な味わい。', story: '祖父母の家に行くと必ずあった、東京下町の味。', point: 'ピーナッツ入り、抹茶味など種類豊富。緑茶とよく合う。' }
+  ],
+  '神奈川県': [
+    { name: '崎陽軒シウマイ（真空パック）', emoji: '🥟', comment: '駅弁と言えばシウマイ弁当。冷めても美味しいのがすごい', desc: '横浜名物、崎陽軒のシウマイ。1928年発売の「昔ながらのシウマイ」は変わらぬ味を守り続ける。', story: '新幹線に乗る時は絶対シウマイ弁当。あの経木の香りが旅の始まり。', point: '真空パックなら常温保存可能。冷めても美味しく作られている。' },
+    { name: '横濱カレー（赤い靴・ホテルニューグランド）', emoji: '🍛', comment: '横浜のホテルカレーは別格', desc: '横浜発祥の日本のカレー文化を代表するブランド。ホテルニューグランド発祥のドリアも有名。', story: '横浜デートで食べたカレー、上京してから何度も食べたくなる。', point: 'レトルトでもホテル仕様の本格的な味わい。' },
+    { name: '鎌倉大仏プリン・鎌倉ハム', emoji: '🐷', comment: '鎌倉散策の後の楽しみ', desc: '鎌倉は明治時代からハムの生産地。100年以上の歴史を持つ鎌倉ハムは贈答品として人気。', story: '鎌倉の親戚から届く鎌倉ハムは、お中元の楽しみだった。', point: 'ハム、ソーセージ、ベーコンのセットが人気。' },
+    { name: '湘南ゴールド（柑橘加工品）', emoji: '🍊', comment: '春の湘南の味、爽やかな酸味', desc: '神奈川県で開発された柑橘品種。ゴールデンオレンジと今村温州の交配種で、爽やかな香りが特徴。', story: '春の湘南ドライブで見つける湘南ゴールドの看板。', point: 'ジュース、ゼリー、ジャムなど加工品が豊富。' },
+    { name: '中華街の月餅（重慶飯店・聘珍樓）', emoji: '🥮', comment: '横浜中華街の思い出。あんこがぎっしり', desc: '横浜中華街の老舗が作る月餅。伝統的なあんこ入りから、変わり種まで種類豊富。', story: '中華街に行くと必ずお土産に月餅。あの重厚感が好き。', point: '個包装で日持ちするので、贈答品にも最適。' }
+  ],
+  '新潟県': [
+    { name: '柿の種（浪花屋製菓・亀田製菓）', emoji: '🥜', comment: '晩酌のお供の絶対王者。ピーナッツとの黄金比', desc: '新潟県長岡市の浪花屋製菓が元祖。ピリ辛の米菓とピーナッツの組み合わせは日本の定番。', story: 'ビールを見ると柿の種を探す、新潟県民の条件反射。', point: '元祖・浪花屋の「元祖柿の種」は種のみのシンプルさが魅力。' },
+    { name: '笹団子（田中屋本店・越後製菓）', emoji: '🍡', comment: 'お盆に必ず食べる、あの笹の香り', desc: 'よもぎ団子であんこを包み、笹の葉で巻いた新潟の伝統菓子。上杉謙信が保存食として考案したという説も。', story: '祖母が作ってくれた手作り笹団子の味は、一生忘れられない。', point: '冷凍保存可能。蒸し直すと出来立ての味が復活。' },
+    { name: 'のどぐろ加工品（新潟産）', emoji: '🐟', comment: '「白身のトロ」と呼ばれる高級魚。上京してから縁遠くなった', desc: '新潟沖で獲れる高級魚のどぐろ。脂の乗りが良く、「白身のトロ」と称される。', story: '祝いの席には必ず出てきた、新潟のご馳走。', point: '一夜干し、粕漬け、味噌漬けなど加工品も絶品。' },
+    { name: 'コシヒカリ（魚沼産）', emoji: '🌾', comment: '実家のご飯が世界一美味しいと信じてる', desc: '魚沼産コシヒカリは日本一と言われるブランド米。粒立ちの良さと甘みが特徴。', story: '実家に帰るとご飯だけで何杯もいける。東京の米との差にショックを受ける。', point: '新米の時期は特別。真空パックの新潟米を取り寄せる価値あり。' },
+    { name: '朱鷺と暮らす郷（新潟の日本酒）', emoji: '🍶', comment: 'お米が美味しい県は、酒も美味しい', desc: '新潟県は日本酒の名産地。八海山、久保田、越乃寒梅など有名銘柄が揃う。', story: '実家の父が愛飲する新潟の酒。上京してからちびちび飲む贅沢。', point: '淡麗辛口が新潟の酒の特徴。冷やでも燗でも美味しい。' }
+  ],
+  '富山県': [
+    { name: '鱒寿司（源・ますのすし）', emoji: '🍣', comment: '富山と言えばコレ。あの木の輪っかを外す瞬間の期待感', desc: '桜色の鱒を酢飯にのせ、笹の葉で包んで押し寿司にした富山の郷土料理。1912年創業の「源」が有名。', story: '駅弁の中で一番好き。北陸新幹線が開通してから、東京駅でも買えるようになった。', point: '木の枠が特徴的。冷蔵で美味しさを保ちます。' },
+    { name: 'ホタルイカ加工品（富山湾）', emoji: '🦑', comment: '春の風物詩。沖漬けは日本酒との相性最強', desc: '富山湾は「日本のバイカル」と呼ばれるホタルイカの群生地。沖漬け、素干し、酢味噌和えなど加工品も豊富。', story: '4月頃に富山に帰ると、生のホタルイカが食卓に。あの季節限定の贅沢。', point: '沖漬けは日本酒のあてに最高。素干しは炙ると香ばしい。' },
+    { name: '昆布締め（甘えび・鯛）', emoji: '🍣', comment: '刺身の概念が変わる、富山の伝統的な保存法', desc: '刺身を昆布で挟んで熟成させる富山の伝統技法。昆布の旨味が魚に移り、格別の味わいに。', story: '祖父が釣ってきた魚を必ず昆布締めにしていた、富山の食文化。', point: '甘えびの昆布締めは絶品。冷蔵で3日ほど保存可能。' },
+    { name: '白えびせんべい（日本海食品）', emoji: '🦐', comment: '富山湾の宝石、白えびの上品な甘さ', desc: '富山湾でしか漁獲されない「富山湾の宝石」白えびを使ったせんべい。上品な甘さと香ばしさ。', story: '富山土産で一番人気。誰にあげても喜ばれる。', point: 'ビールにも日本茶にも合う。個包装でお土産に最適。' },
+    { name: '氷見うどん（海津屋）', emoji: '🍜', comment: '手延べの細さと喉ごし、素麺との違いが分かる', desc: '氷見市の伝統的な手延べうどん。稲庭うどんに似た製法で、細くて喉ごしが良い。', story: '実家では夏になると氷見うどんの冷やしが定番だった。', point: '冷たいつけ麺、温かい鍋焼きうどん、どちらも絶品。' }
+  ],
+  '石川県': [
+    { name: 'かぶら寿司（四十萬谷本舗）', emoji: '🍣', comment: 'お正月の贅沢。あの発酵の香りがたまらない', desc: '塩漬けした鰤（ぶり）と蕪（かぶら）を米麹で漬け込んだ、金沢の伝統的な発酵食品。', story: '祖母が漬けたかぶら寿司は、正月の特別な味。', point: '寒い冬にじっくり熟成させるのが本場流。日本酒との相性抜群。' },
+    { name: '金沢おでん（レトルト）', emoji: '🍢', comment: '車麩、バイ貝、赤巻きが入るのが金沢流', desc: '金沢のおでんは、車麩、バイ貝、赤巻きかまぼこなど独自の具材が入る。透き通った出汁が特徴。', story: '冬になると母のおでんが恋しくなる。上京してから、車麩のおでんに出会えない。', point: 'レトルトでも本場の具材が入った本格派。ふぐの子（へしこ）も名物。' },
+    { name: 'ゴーゴーカレー（金沢カレー）', emoji: '🍛', comment: '濃厚ドロっとしたルーが金沢カレーの証', desc: '金沢発祥の「金沢カレー」を代表するチェーン。濃厚でドロッとしたルーとキャベツが特徴。', story: 'カレーに千切りキャベツが乗ってるのが当たり前だった。東京でびっくり。', point: 'レトルトでも金沢カレーの濃厚さが再現されている。' },
+    { name: '加賀棒茶（丸八製茶場）', emoji: '🍵', comment: '香ばしい焙じ茶の香り、金沢の朝の記憶', desc: '茶葉の茎の部分を焙じた「棒茶」。加賀伝統の茶で、香ばしく上品な味わい。', story: '祖父母の家では必ず加賀棒茶。あの香ばしい香りが金沢の朝の記憶。', point: '普通の焙じ茶とは香りが違う。上品な甘さも感じられます。' },
+    { name: '柴舟小出（柴舟）', emoji: '🍡', comment: '生姜の風味が効いた薄いせんべい、上品', desc: '金沢の伝統銘菓。舟形の薄い煎餅に、生姜の砂糖蜜を塗った上品な味わい。', story: 'お茶会で必ず出てくる、金沢のおもてなしの心。', point: '緑茶や加賀棒茶とのペアリングが絶妙。' }
+  ],
+  '福井県': [
+    { name: '越前がに缶詰・加工品', emoji: '🦀', comment: 'ズワイガニの中でも越前がには別格。冬の贅沢', desc: '福井県で水揚げされるズワイガニの雄。皇室献上ガニとしても知られる高級品。', story: '祖父母の家で食べた越前がには、人生の中で一番の贅沢な味。', point: 'カニ味噌の缶詰は特に絶品。日本酒との相性抜群。' },
+    { name: 'おろしそば（越前そば）', emoji: '🍜', comment: '大根おろしをぶっかける独特のスタイル', desc: '福井の郷土料理。冷たいそばに大根おろしと鰹節、ネギをのせて、つゆをかける独特のスタイル。', story: '福井県民は蕎麦にうるさい。おろしそば以外は認めない、みたいな。', point: '辛味大根を使うのが本場流。ピリッとした辛さが蕎麦を引き立てる。' },
+    { name: '羽二重餅（羽二重総本舗・松岡軒）', emoji: '🍡', comment: 'あの絹のようなふわふわ食感', desc: '福井の絹織物「羽二重」にちなんで作られた、絹のように柔らかいお餅。1847年創業の松岡軒が有名。', story: '福井土産の定番。あの薄くて柔らかいお餅は他では味わえない。', point: 'きなこや抹茶をまぶして食べるのが福井流。日持ちがしないので早めに。' },
+    { name: '若狭牛レトルトカレー', emoji: '🍛', comment: '福井の隠れた名品。若狭牛は知る人ぞ知る', desc: '若狭湾に面した若狭地方で育てられる黒毛和牛。きめ細かい肉質が特徴。', story: '福井の親戚が持ってきてくれる若狭牛のお土産。', point: 'レトルトでも肉の存在感がしっかり。休日のご褒美カレーに。' },
+    { name: 'へしこ（鯖のぬか漬け）', emoji: '🐟', comment: '若狭の伝統食。しょっぱいけどご飯が進む', desc: '若狭地方の伝統的な保存食。鯖を塩漬けした後、糠に漬け込んで熟成させる。', story: '祖父の晩酌のお供、へしこ。子供の頃はしょっぱすぎて食べられなかった。', point: '軽く炙って、ご飯やお茶漬けに。日本酒との相性抜群。' }
+  ],
+  '山梨県': [
+    { name: '桔梗信玄餅（桔梗屋）', emoji: '🍡', comment: 'あのビニール袋にきなこをぶちまける工程が命', desc: 'きな粉をまぶした求肥餅に黒蜜をかけて食べる山梨銘菓。1968年発売のロングセラー。', story: '風呂敷を開いて、きな粉を袋にぶちまけて食べる作法は山梨県民の常識。', point: '工場直売所では「詰め放題」が大人気。訳あり品も購入可能。' },
+    { name: 'ほうとう（レトルト・生麺）', emoji: '🍜', comment: '冬の食卓には絶対これ。かぼちゃがトロトロ', desc: '山梨の郷土料理。太い平打ち麺と季節の野菜を味噌で煮込む。かぼちゃの甘さが決め手。', story: '寒い日にはほうとう。上京してから、あの太麺と味噌の味が恋しい。', point: '生麺タイプが本格的。かぼちゃ、里芋、白菜たっぷりで。' },
+    { name: '甲州ワイン（勝沼）', emoji: '🍷', comment: '実家の食卓には必ず甲州ワイン', desc: '山梨県は日本のワイン発祥の地。甲州ぶどうから作られる白ワインは世界的にも評価が高い。', story: '実家に帰ると、父が「これはうちの畑のブドウで作ったワインだ」と自慢する。', point: '甲州種の白ワインは和食と相性抜群。冷やして飲むのがおすすめ。' },
+    { name: 'ぶどうジュース・ジャム（勝沼産）', emoji: '🍇', comment: '子供の頃、ジュースは絶対にぶどうジュースだった', desc: '勝沼のぶどうで作る果汁100%ジュース。甲州、マスカット・ベーリーAなど品種指定商品も。', story: '実家でよく飲んだ濃厚ぶどうジュース、東京のスーパーには売ってない。', point: '朝食のお供に。ヨーグルトにかけても美味しい。' },
+    { name: '甲州味噌', emoji: '🥣', comment: 'ほうとう作るなら絶対甲州味噌', desc: '米麹と麦麹を合わせて作る、山梨独自の合わせ味噌。ほうとうには欠かせない。', story: '実家の味噌汁は絶対甲州味噌。他の味噌だと物足りない。', point: '味噌汁だけでなく、味噌漬けや味噌炒めにも使える万能味噌。' }
+  ],
+  '長野県': [
+    { name: 'おやき（いろは堂・小川の庄）', emoji: '🥟', comment: '囲炉裏で焼いたおやき、あの香ばしさ', desc: '小麦粉やそば粉の生地で野沢菜や切り干し大根、あんこなどを包んで焼いた信州の郷土食。', story: '祖母の家に行くと囲炉裏でおやきを焼いてくれた。あの匂いが忘れられない。', point: '冷凍で送ってもらえる。フライパンで焼き直すと出来立ての味。' },
+    { name: '野沢菜漬け（野沢温泉）', emoji: '🥬', comment: 'ご飯の友として常備。冬は特に美味しい', desc: '野沢温泉村発祥の伝統的な漬物。塩漬けの浅漬けから、乳酸発酵の古漬けまで様々。', story: '実家では自家製の野沢菜漬け。あのシャキシャキ感と塩気が恋しい。', point: 'ご飯のお供に。炒め物にすると野沢菜炒飯に。' },
+    { name: '信州そば（乾麺・生麺）', emoji: '🍜', comment: 'そばは信州に限る、というプライドがある', desc: '長野県は蕎麦の名産地。特に戸隠そば、開田そば、更科そばなど地域ごとに特色がある。', story: '実家の年越しそばは絶対に信州そば。他のは物足りない。', point: '乾麺なら日持ちする。冷たいざるそばで香りを楽しむのが本場流。' },
+    { name: '安曇野わさび（大王わさび農場）', emoji: '🌿', comment: '本わさびの辛さと甘み、チューブとは別物', desc: '安曇野は日本一のわさび生産地。清らかな湧水で育つ本わさびは、爽やかな辛さと甘みが特徴。', story: '実家では法事に本わさびを摩り下ろす、贅沢な習慣があった。', point: 'わさび漬け、わさびふりかけなど加工品も豊富。' },
+    { name: 'りんご加工品（信州りんご）', emoji: '🍎', comment: 'ふじの美味しさは長野が本場', desc: '長野県はりんご生産量全国2位。「ふじ」「シナノスイート」「シナノゴールド」など品種豊富。', story: '実家からダンボールいっぱいのりんごが送られてくる。長野県民あるある。', point: 'ジャム、ジュース、ドライフルーツ、シードルなど加工品も充実。' }
+  ],
+  '岐阜県': [
+    { name: '飛騨牛レトルトカレー', emoji: '🍛', comment: '飛騨高山で食べた串焼き、あの味が忘れられない', desc: '岐阜県が誇るブランド和牛。きめ細かい肉質と甘みのある脂が特徴。', story: '高山観光の帰りには必ず飛騨牛の加工品を買う。', point: 'レトルトでも飛騨牛の存在感がしっかり。特別な日のご褒美に。' },
+    { name: '栗きんとん（中津川・すや、川上屋）', emoji: '🌰', comment: '秋の味覚の絶対王者。あの上品な甘さ', desc: '中津川市の秋の名物。栗と砂糖だけで作られた素朴で上品な和菓子。9月〜1月の限定品。', story: '祖父母の家に行くと必ず栗きんとん。秋の贅沢な味。', point: '「すや」と「川上屋」が二大老舗。冷凍で保存可能。' },
+    { name: '朴葉味噌（飛騨）', emoji: '🍁', comment: '飛騨の朝食といえばこれ。ご飯が進む', desc: '朴の葉の上に味噌、ネギ、椎茸などをのせて焼く飛騨の郷土料理。', story: '飛騨高山の旅館で必ず出る朝食、朴葉味噌の香ばしい香りが忘れられない。', point: '家庭でも作れる朴葉味噌セットが人気。ご飯が何杯もいける。' },
+    { name: 'けいちゃん（鶏ちゃん）', emoji: '🐔', comment: '味噌ダレの鶏肉と野菜、家庭の味', desc: '岐阜県奥美濃地方の郷土料理。鶏肉を味噌ダレで漬け込み、野菜と共に炒める。', story: '実家では休日にけいちゃんを鉄板で焼くのが定番だった。', point: 'ホットプレートで作ると本場の雰囲気。〆はうどんかご飯。' },
+    { name: 'ういろう（大須ういろ・青柳ういろう）', emoji: '🍡', comment: '名古屋のイメージだけど、岐阜も名産地', desc: '米粉と砂糖で作る蒸し菓子。素朴でもちもちとした食感が特徴。', story: '子供の頃、お茶請けにいつもういろうがあった。', point: '白、抹茶、黒糖など味のバリエーションが豊富。' }
+  ],
+  '静岡県': [
+    { name: 'うなぎパイ（春華堂）', emoji: '🥧', comment: '「夜のお菓子」のキャッチコピー、実家では笑いのネタ', desc: '浜松名物、うなぎエキス入りの香ばしいパイ菓子。1961年発売のロングセラー。', story: '静岡土産の絶対王者。誰にあげても間違いない。', point: '「V.S.O.P」（ブランデー入り）は大人向けの高級版。' },
+    { name: 'わさび漬け（田丸屋本店）', emoji: '🌿', comment: 'ご飯にのせてもお酒のあてにも、万能', desc: '静岡の名産わさびを酒粕に漬け込んだ伝統食品。1875年創業の田丸屋本店が有名。', story: '祖父の晩酌のお供、わさび漬け。あの辛さと粕の甘さが絶妙。', point: 'クリームチーズと合わせると洋風おつまみに。' },
+    { name: '静岡茶（本山茶・川根茶）', emoji: '🍵', comment: '実家の急須はいつもお茶の香り', desc: '静岡県は日本一の茶所。本山茶、川根茶、掛川茶など地域ごとに個性がある。', story: '実家の食卓には必ずお茶。上京してからペットボトルばかりで淋しい。', point: '深蒸し煎茶が静岡の主流。急須で淹れると格別。' },
+    { name: '富士宮やきそば', emoji: '🍜', comment: 'B-1グランプリの元祖。あの独特のコシ', desc: '富士宮市のご当地グルメ。コシの強い蒸し麺と、いわし削り粉がかかった独特のスタイル。', story: '富士宮に行くと必ず食べる、あの独特のもちもち麺。', point: 'いわし削り粉が決め手。専用ソースも販売されています。' },
+    { name: 'しらす干し（駿河湾・沼津・由比）', emoji: '🐟', comment: '朝食のしらす丼、静岡の贅沢', desc: '駿河湾の名産。生しらす、釜揚げしらす、しらす干しなど、様々な形で楽しめる。', story: '実家では朝食に必ずしらす丼。上京してから縁遠くなった。', point: '大根おろしと生姜、青ネギをのせて醤油で。ご飯が進みます。' }
+  ],
+  '愛知県': [
+    { name: '八丁味噌（カクキュー・まるや）', emoji: '🥣', comment: '真っ黒い味噌、これじゃないと味噌汁じゃない', desc: '愛知県岡崎市発祥の豆味噌。深いコクと独特の渋みが特徴。' },
+    { name: '味噌カツソース（矢場とん）', emoji: '🍖', comment: 'とんかつにこの味噌ダレ、これぞ名古屋', desc: '名古屋名物の味噌カツに欠かせない、赤味噌ベースの甘辛ダレ。矢場とんが有名。', story: '東京のとんかつを見て「ソースが違う！」と怒る名古屋出身者あるある。', point: 'ボトルタイプならとんかつ、田楽、おでんにも使える万能ダレ。' },
+    { name: '小倉トースト用あんこ（コメダ珈琲）', emoji: '🍞', comment: '喫茶店のモーニングは小倉トースト一択', desc: '名古屋の喫茶文化を代表する、あんこを塗った厚切りトースト。コメダ珈琲のモーニングでも人気。', story: '朝はコメダのモーニング。あの小倉トーストが恋しい。', point: '瓶入りあんこを買えば自宅で再現可能。バターも忘れずに！' },
+    { name: 'ういろう（青柳総本家・大須ういろ）', emoji: '🍡', comment: '名古屋駅で買うお土産の定番', desc: '名古屋を代表する蒸し菓子。米粉と砂糖で作られる、もちもちとした食感が特徴。', story: '出張帰りの父のお土産は決まってういろうだった。', point: '白、抹茶、桜、栗など季節限定味も人気。' },
+    { name: 'えびせんべい（桂新堂）', emoji: '🦐', comment: '来客用のお菓子といえばこれ', desc: '愛知県は日本一のえびせんべい生産地。桂新堂は本物のえびを丸ごと使った海老煎餅で有名。', story: '祖父母の家に行くと必ず桂新堂のえびせんべいがあった。', point: '色々な魚介の姿焼きせんべいは贈答用に最適。' }
+  ],
+  '三重県': [
+    { name: '赤福（赤福本店）', emoji: '🍡', comment: '伊勢神宮の帰りに絶対買う、あの餡の甘さ', desc: '1707年創業。餅の上にこし餡をのせた、伊勢を代表する銘菓。三筋の形は五十鈴川の清流を表す。', story: '伊勢神宮参拝の締めは赤福。夏の「赤福氷」も絶品。', point: '朔日餅は毎月1日限定販売で大人気。伊勢限定の味わい。' },
+    { name: '松阪牛レトルトカレー・すき焼き', emoji: '🍛', comment: '松阪の焼肉屋の匂いを思い出す', desc: '日本三大和牛の一つ、松阪牛。とろけるような柔らかさと甘みのある脂が特徴。', story: 'お正月の贅沢、松阪牛のすき焼き。上京してから遠い記憶。', point: 'レトルトカレー、しぐれ煮、ジャーキーなど加工品も豊富。' },
+    { name: '伊勢うどん（山口製麺・宮川）', emoji: '🍜', comment: 'あの太い麺と真っ黒いタレ、他のうどんとは別物', desc: '極太のうどんに、たまり醤油ベースの濃い黒いタレをかけた三重の郷土料理。コシがなく柔らかい。', story: 'コシがない！」って言われるけど、この柔らかさが伊勢うどんの良さ。', point: 'ネギを乗せてタレを絡めるだけ。手軽なのに満足度が高い。' },
+    { name: 'なばな加工品', emoji: '🌼', comment: '春の味覚。なばなのお浸しが恋しい', desc: '三重県は「なばな」の名産地。桑名市を中心に栽培され、春の味覚として親しまれる。', story: '春になると実家からなばなが送られてくる、三重県民あるある。', point: 'お浸し、和え物、天ぷらなど。ほろ苦い春の味わい。' },
+    { name: 'てこね寿司（志摩地方）', emoji: '🍣', comment: '漁師飯の代表格、カツオの醤油漬けが最高', desc: '志摩地方の郷土料理。カツオの切り身を醤油ダレに漬け込み、酢飯と手でこねて食べる。', story: '志摩の親戚の家で食べたてこね寿司、あの豪快さが好き。', point: '大葉と生姜を乗せて食べるのが本場流。夏の郷土料理。' }
+  ],
+  '滋賀県': [
+    { name: '近江牛レトルトカレー', emoji: '🍛', comment: '日本三大和牛の一つ、地元の誇り', desc: '400年以上の歴史を持つ、日本三大和牛の一つ。きめ細かい肉質と甘みのある脂が特徴。', story: '滋賀県民は「松阪より近江牛」と主張したい。', point: 'すき焼き、しゃぶしゃぶ、レトルトカレーなど加工品も豊富。' },
+    { name: '鮒寿司（飯魚・喜多品老舗）', emoji: '🐟', comment: '好き嫌い分かれるけど、あの発酵の香り', desc: '琵琶湖のニゴロブナを塩と米で発酵させた、1000年以上の歴史を持つ滋賀の伝統食。', story: 'お正月に父が「これは高いんだぞ」と言いながら出してきた鮒寿司。', point: '日本酒との相性抜群。チーズのような濃厚な味わい。' },
+    { name: '赤こんにゃく（近江八幡）', emoji: '⬛', comment: 'なぜ赤いのか、それが滋賀県民の疑問', desc: '近江八幡市の名産。三二酸化鉄で着色された、鮮やかな赤色のこんにゃく。', story: '実家の煮物に必ず入ってた赤こんにゃく、上京してから見かけない。', point: 'すき焼き、煮物、田楽に。見た目のインパクトも◎。' },
+    { name: 'ふなずし茶漬けの素', emoji: '🍚', comment: 'あの独特の香りがクセになる', desc: '鮒寿司を茶漬けの具として使いやすくした商品。滋賀県民の朝食の定番。', story: '祖父の朝食は必ず鮒寿司茶漬け。あの匂いが実家の朝の記憶。', point: '熱いお茶を注ぐだけ。鮒寿司初心者にも食べやすい。' },
+    { name: '近江米（コシヒカリ・みずかがみ）', emoji: '🌾', comment: '琵琶湖の水で育つ米、味が違うんです', desc: '琵琶湖の豊かな水で育つ近江米。「みずかがみ」は滋賀県のオリジナル品種。', story: '実家の新米が届く秋は、家族全員が楽しみにしていた。', point: '真空パックで新鮮なまま。近江米のおにぎりは絶品。' }
+  ],
+  '京都府': [
+    { name: '生八ツ橋（聖護院八ッ橋・井筒八ッ橋）', emoji: '🍡', comment: '修学旅行の定番。あんこ入りの三角形', desc: '米粉、砂糖、ニッキから作られる京都銘菓。焼き八ツ橋と生八ツ橋がある。', story: '修学旅行のお土産と言えば八ツ橋。上京しても実家に帰ると必ずある。', point: 'あんこ、抹茶、チョコレートなど味のバリエーション豊富。' },
+    { name: '宇治抹茶（伊藤久右衛門・辻利）', emoji: '🍵', comment: '本物の抹茶の香り、コンビニの抹茶ラテとは違う', desc: '宇治抹茶は日本最高峰の抹茶。石臼で丁寧に挽かれた、香り高く濃厚な味わい。', story: '実家でお茶会を開く時は必ず宇治抹茶。あの香りが京都の記憶。', point: '抹茶スイーツ、抹茶ラテパウダーなど加工品も豊富。' },
+    { name: '京漬物（西利・大安・打田漬物）', emoji: '🥬', comment: 'すぐき、しば漬、千枚漬け、京都の三大漬物', desc: '京野菜を使った伝統的な漬物。すぐき、しば漬け、千枚漬けが京都三大漬物とされる。', story: '祖母がしば漬けで作るお茶漬けは、京都の朝の記憶。', point: '季節限定品も多く、詰め合わせが贈答品として人気。' },
+    { name: 'ちりめん山椒（下鴨茶寮・やよい）', emoji: '🍚', comment: 'ご飯のお供の完成形', desc: 'ちりめんじゃこと実山椒を炊いた京都の伝統的な佃煮。上品な塩気と山椒の香り。', story: '祖母の家に必ずあった、ちりめん山椒。あれさえあればご飯が進む。', point: 'おにぎりの具、お茶漬け、卵かけご飯のトッピングに。' },
+    { name: '西尾八ッ橋・阿闍梨餅（満月）', emoji: '🍡', comment: 'あじゃりもち、京都駅で必ず買う', desc: '京都・出町柳の名物「阿闍梨餅」。もっちりとした皮に丹波大納言小豆の粒あん。', story: '京都駅の伊勢丹で行列を作る、京都のお菓子界のスター。', point: '賞味期限が短いので新鮮なうちに。冷凍保存も可能。' }
+  ],
+  '大阪府': [
+    { name: 'たこ焼き粉・ソース（オタフク・カープ）', emoji: '🐙', comment: '家に絶対たこ焼き器がある、大阪の常識', desc: '大阪のソウルフードたこ焼きを家庭で作るための粉とソース。日清やオタフクが有名。', story: '関東出身の同僚に「家にたこ焼き器ある？」と聞いて驚かれる大阪あるある。', point: '出汁の効いた本格派のたこ焼き粉。ソースは絶対オタフク！' },
+    { name: 'お好み焼き粉・ソース（オタフク・オリバー）', emoji: '🥞', comment: '週末はお好み焼きが我が家の定番', desc: '大阪風お好み焼きの生地を作る専用粉と、甘辛いお好みソース。', story: '家族で鉄板を囲むお好み焼きパーティー、大阪の家庭の風景。', point: 'とん平焼き、モダン焼きなどアレンジ豊富。マヨネーズも忘れずに。' },
+    { name: '551蓬莱の豚まん（冷凍）', emoji: '🥟', comment: '新大阪駅の匂いといえば551', desc: '大阪の中華まんの代表格。大ぶりで肉汁たっぷりの豚まんは、お土産の定番。', story: '新大阪駅で買う551の匂いで「大阪に来た！」と実感する。', point: '冷凍で全国配送可能。蒸すと出来立ての味が復活。' },
+    { name: '大阪王将 冷凍餃子', emoji: '🥟', comment: '家の冷凍庫の常備品', desc: '大阪発祥の中華チェーン、大阪王将の冷凍餃子。パリッと羽つきに焼けるのが特徴。', story: '土曜日の昼は大阪王将の餃子でビール。至福の時間。', point: '油・水不要でパリッと焼ける新技術の冷凍餃子も人気。' },
+    { name: '岩おこし（あみだ池大黒）', emoji: '🥮', comment: '大阪土産の隠れた名品、パリパリの食感', desc: '大阪の伝統銘菓。米、砂糖、水飴、生姜、胡麻を混ぜて固めた素朴な菓子。', story: '祖父母の家で食べた岩おこし、あの硬さが懐かしい。', point: '緑茶とよく合う。日持ちがするのでお土産にも最適。' }
+  ],
+  '兵庫県': [
+    { name: '神戸ビーフレトルト・しぐれ煮', emoji: '🥩', comment: 'ステーキハウスで食べた記憶、忘れられない', desc: '世界的にも知られる高級和牛。きめ細かい霜降りと繊細な味わいが特徴。', story: '成人式のお祝いに家族で食べた神戸ビーフ、あの日の贅沢を今でも覚えてる。', point: 'レトルトカレー、しぐれ煮、ジャーキーなど加工品でも本格的な味。' },
+    { name: '明石焼き（玉子焼）', emoji: '🥚', comment: 'たこ焼きじゃない、明石焼きなんだ', desc: '明石市の名物。卵をたっぷり使った、ふわふわの生地でタコを包んだ料理。出汁につけて食べる。', story: '大阪出身の友達に「明石焼きはたこ焼きじゃない！」と力説する。', point: '専用の銅板は不要。フライパンでも作れる家庭用セットが便利。' },
+    { name: '丹波黒豆（丹波黒大豆）', emoji: '🫘', comment: 'お正月のおせちには絶対これ', desc: '丹波篠山地方で栽培される高級黒豆。粒が大きく、艶やかで甘みが強い。', story: '祖母が炊いてくれる丹波黒豆の煮豆、お正月の贅沢。', point: '煮豆、甘納豆、黒豆茶、黒豆パンなど加工品も豊富。' },
+    { name: '灘の日本酒（菊正宗・白鶴・大関）', emoji: '🍶', comment: '「灘の生一本」、日本酒の王道', desc: '灘五郷は日本一の酒どころ。「男酒」と呼ばれる辛口でキレのある酒質が特徴。', story: '父が晩酌に飲む灘の酒。上京してから懐かしくて買うようになった。', point: 'ミニボトルの飲み比べセットが楽しい。冷やでも燗でも。' },
+    { name: '淡路島たまねぎ加工品', emoji: '🧅', comment: '生で食べても甘い、淡路のたまねぎは別格', desc: '淡路島は日本を代表する玉ねぎの産地。糖度が高く、生で食べても甘い。', story: '実家の親戚が淡路島出身で、毎年ダンボールで送ってくれる。', point: 'たまねぎスープ、ドレッシング、フライなど加工品も充実。' }
+  ],
+  '奈良県': [
+    { name: '柿の葉寿司（たなか・ヤマト）', emoji: '🍣', comment: '祭りの日には必ずこれ、上品な味', desc: '塩鯖や鮭の切り身を酢飯にのせ、柿の葉で包んだ奈良の郷土料理。', story: '祖父母の家に行くと必ず柿の葉寿司。あの葉っぱの香りが奈良の記憶。', point: '常温で日持ちする。柿の葉の抗菌作用を活かした保存食。' },
+    { name: '三輪素麺（山本・池利）', emoji: '🍜', comment: '夏の食卓の定番、細くて喉ごし抜群', desc: '奈良県桜井市発祥の手延べ素麺。1200年以上の歴史を持ち、細さと喉ごしの良さが特徴。', story: '夏になると実家から三輪素麺が届く。あの細さは他では出せない。', point: '「三輪の白龍」など高級品は麺のコシが違う。冬はにゅうめんで。' },
+    { name: '奈良漬け（山崎屋・今西本店）', emoji: '🥒', comment: '酒粕の香り、大人の味', desc: '瓜、きゅうり、なす、白瓜などを酒粕に漬け込んだ奈良の伝統漬物。', story: '大人になってから美味しさが分かった、奈良の粕漬け。', point: 'ご飯のお供にも、日本酒のあてにも。クリームチーズと合わせても◎。' },
+    { name: '飛鳥鍋レトルト', emoji: '🍲', comment: '牛乳の鍋、意外と美味しい', desc: '奈良県明日香村の郷土料理。鶏肉や野菜を牛乳ベースの出汁で煮込む珍しい鍋。', story: '初めて聞くと「牛乳の鍋!?」と驚くけど、意外とハマる。', point: '寒い冬におすすめ。〆はうどんかリゾットに。' },
+    { name: 'せんとくんグッズ・お菓子', emoji: '🦌', comment: '奈良と言えばせんとくん、鹿と桜', desc: '奈良県のマスコット「せんとくん」パッケージのお菓子や、鹿のあられなど奈良らしいお土産。', story: '奈良公園の鹿せんべいが人間用のお菓子にもなってる。', point: 'ユニークなお土産として、奈良観光の記念に。' }
+  ],
+  '和歌山県': [
+    { name: '南高梅・梅干し（中田食品・紀州梅本舗）', emoji: '🍈', comment: 'コンビニのおにぎりの梅とは全然違う', desc: '和歌山県産の南高梅は、皮が薄く果肉が厚い最高級品種。塩分控えめのはちみつ梅も人気。', story: '祖母が漬けた梅干しは、酸っぱすぎて子供の頃は苦手だった。今は恋しい。', point: 'はちみつ梅、しそ梅、白干梅など種類豊富。おにぎり、お茶漬けに。' },
+    { name: '梅酒（中野BC・紀州本庄うめよし）', emoji: '🍷', comment: '実家の梅酒、あの琥珀色', desc: '和歌山は梅酒の名産地。南高梅を使った本格梅酒は、まろやかで上品な味わい。', story: '祖父の梅酒は10年物、20年物とビンテージが揃っていた。', point: 'ミニボトルの飲み比べセットが人気。ロック、ソーダ割りで。' },
+    { name: 'みかん加工品（有田みかん）', emoji: '🍊', comment: 'こたつの上にみかん、実家の冬の風景', desc: '有田みかんは、日本を代表するみかんブランド。糖度が高く、甘みと酸味のバランスが絶妙。', story: 'こたつで有田みかんを食べながらテレビを見る、和歌山の冬。', point: 'みかんジュース、ゼリー、ドライフルーツなど加工品も充実。' },
+    { name: '金山寺味噌（湯浅）', emoji: '🥣', comment: 'ご飯にのせて食べる味噌、これぞ和歌山', desc: '和歌山県湯浅町発祥の「なめ味噌」。野菜が入ったおかず味噌で、そのままご飯にのせて食べる。', story: '朝食の定番、金山寺味噌。あれさえあればご飯何杯もいける。', point: 'ご飯にも、きゅうりやとうふにのせても美味しい。' },
+    { name: 'めはり寿司（新宮・熊野）', emoji: '🍙', comment: '「目を見張るほど大きい」お握り、熊野の郷土食', desc: '高菜の漬物でくるんだおにぎり。熊野地方の伝統的な携行食で、素朴で優しい味。', story: '熊野古道を歩く時のお弁当、めはり寿司の思い出。', point: 'シンプルながら奥深い味。冷めても美味しい。' }
+  ],
+  '鳥取県': [
+    { name: '松葉ガニ・カニ加工品', emoji: '🦀', comment: '冬の贅沢と言えばこれ。ズワイガニの王様', desc: '鳥取県で水揚げされるズワイガニの雄。「山陰の冬の味覚の王様」と呼ばれる高級品。', story: '冬に鳥取の親戚から届く松葉ガニは、家族全員のご馳走だった。', point: 'カニ味噌の缶詰、カニしゃぶセットなど加工品も充実。' },
+    { name: '二十世紀梨ゼリー・加工品', emoji: '🍐', comment: '青梨のシャキシャキ感、和梨の代表', desc: '鳥取県は二十世紀梨の生産量日本一。青い梨のシャキシャキとした食感と爽やかな酸味が特徴。', story: '夏休みに祖父母の家で食べた二十世紀梨、あのみずみずしさ。', point: 'ゼリー、シャーベット、コンポート、ジュースなど加工品豊富。' },
+    { name: '砂丘らっきょう', emoji: '🧅', comment: '鳥取砂丘で育つらっきょう、シャキシャキ食感', desc: '鳥取砂丘の砂地で栽培されるらっきょう。小粒で歯ごたえが良く、上品な辛味が特徴。', story: 'カレーに必ずらっきょう、鳥取県民の家庭の常識。', point: '甘酢漬けが定番。カレーはもちろん、そのままお酒のあてにも。' },
+    { name: 'いただき（郷土料理）', emoji: '🍚', comment: '油揚げに具材とご飯を詰めた稲荷ずし', desc: '鳥取県西部の郷土料理。油揚げに生米と野菜を詰めて出汁で炊いた、いなり寿司風の料理。', story: '運動会のお弁当に必ず入ってた、母のいただき。', point: '出汁の染みた油揚げが絶品。冷めても美味しい。' },
+    { name: '大山バーガー・大山ハム', emoji: '🍔', comment: '大山の麓で育つ豚、味が違う', desc: '大山（だいせん）の麓で育てられる大山豚を使ったハムやソーセージ。', story: '大山観光の帰りに買う大山ハム、あの燻製の香りが好き。', point: 'ハム、ソーセージ、ベーコンの詰め合わせが贈答品に人気。' }
+  ],
+  '島根県': [
+    { name: '出雲そば（乾麺・生麺）', emoji: '🍜', comment: '割子そばの重ねる楽しさ、島根の風物詩', desc: '島根県出雲地方の郷土そば。殻ごと挽くため色が黒く、香りが強い。割子そばと釜揚げそばが有名。', story: '出雲大社参拝の帰りに食べる割子そば、あの3段重ねの器が楽しい。', point: '割子そばセットなら家庭でも本場の食べ方が再現可能。' },
+    { name: 'しじみ味噌汁（宍道湖しじみ）', emoji: '🐚', comment: '宍道湖のしじみは大粒、旨味が違う', desc: '宍道湖（しんじこ）はしじみの日本一の産地。大粒で肉厚、旨味が濃い。', story: '祖母の家では朝食に必ずしじみ汁。二日酔いに効くって言われた。', point: '冷凍しじみでいつでも本場の味噌汁。肝臓にも良い。' },
+    { name: '赤天（浜田市）', emoji: '🌶️', comment: '唐辛子が効いた赤いさつま揚げ', desc: '島根県浜田市の名物。唐辛子入りの真っ赤な魚肉練り物で、ピリ辛が特徴。', story: '祖父の晩酌のお供、赤天。あのピリ辛が日本酒に合う。', point: '軽く炙って、マヨネーズや七味を添えて。ビールにも合う。' },
+    { name: '石見銀山のり（板海苔）', emoji: '🍙', comment: '朝食の海苔、島根産にこだわる', desc: '石見銀山周辺の海で採れる板海苔。香りが良く、パリッとした食感が特徴。', story: '実家では朝食に必ず石見の海苔。上京してから普通の海苔で我慢。', point: 'おにぎり、ご飯のお供に。焼き海苔と味付け海苔がある。' },
+    { name: 'どじょうすくいまんじゅう（中浦食品）', emoji: '🐟', comment: '安来節と一緒に食べる、島根土産の定番', desc: '安来節の「どじょうすくい」をモチーフにした饅頭。しっとりした皮とあんこの相性が◎。', story: '祖父母の家に行くと必ずあった、あの手ぬぐいパッケージ。', point: '見た目のユニークさもお土産に◎。緑茶とよく合う。' }
+  ],
+  '岡山県': [
+    { name: 'きびだんご（廣榮堂）', emoji: '🍡', comment: '桃太郎の国、岡山の代名詞', desc: '岡山を代表する銘菓。桃太郎の物語で有名なきびだんご。1856年創業の廣榮堂が本家。', story: '「桃太郎はきびだんごを食べたんだよ」と自慢する岡山県民あるある。', point: 'プレーン、きなこ、抹茶、白桃など味のバリエーション豊富。' },
+    { name: '白桃ゼリー・加工品（岡山白桃）', emoji: '🍑', comment: '岡山の白桃は本当に世界一、他は食べられない', desc: '岡山県は白桃の名産地。「清水白桃」「白鳳」「白麗」など高級品種が揃う。', story: '夏に届く岡山の白桃、あの香りだけで幸せになる。', point: 'ゼリー、コンポート、シロップ漬けなど加工品も絶品。' },
+    { name: 'マスカット加工品（マスカット・オブ・アレキサンドリア）', emoji: '🍇', comment: '種があるのが本物のマスカット', desc: '岡山県は日本一のマスカット産地。「マスカット・オブ・アレキサンドリア」は「果物の女王」と呼ばれる。', story: '祖父母の家に行くとマスカットが必ずあった、贅沢な子供時代。', point: 'ゼリー、ワイン、ジャムなど加工品も高級感あり。' },
+    { name: 'ままかり酢漬け（サッパ）', emoji: '🐟', comment: '「ご飯を借りるほど美味しい」の由来', desc: '瀬戸内海で獲れるサッパ（ままかり）を酢漬けにした岡山の郷土料理。「ご飯を借りるほど美味しい」が名前の由来。', story: '祖父の晩酌のお供、ままかりの酢漬け。上京してから見かけない。', point: 'ご飯のお供に、日本酒のあてに。ちょうど良い酸味。' },
+    { name: '黄ニラ漬物・加工品', emoji: '🌱', comment: '岡山の高級野菜、シャキシャキ食感', desc: '岡山県は黄ニラの生産量日本一。日光を遮って栽培する高級野菜で、優しい甘みが特徴。', story: '中華料理店で「岡山産黄ニラ使用」と書かれると誇らしい。', point: '漬物、餃子の具、卵とじなどに。上品な甘みを楽しんで。' }
+  ],
+  '広島県': [
+    { name: 'お好み焼き粉・オタフクソース（広島風）', emoji: '🥞', comment: '関西風と広島風は別物。広島県民のプライド', desc: '広島風お好み焼きは、生地、キャベツ、そば、卵を層にして焼く重ね焼き。オタフクソースが必須。', story: '大阪出身の友達との「お好み焼きどっち派」論争は永遠のテーマ。', point: 'そばは焼きそば麺を使うのが本場流。オタフクソースをたっぷり。' },
+    { name: '牡蠣加工品（広島産カキ）', emoji: '🦪', comment: '牡蠣が食べたい季節は毎年ソワソワ', desc: '広島県は牡蠣の生産量日本一。プリプリの身と濃厚な旨味が特徴。', story: '冬に広島に帰ると必ず牡蠣三昧。上京してから縁遠くなった。', point: 'カキフライ、カキの土手鍋、燻製カキなど加工品も充実。' },
+    { name: 'もみじ饅頭（にしき堂・藤い屋・やまだ屋）', emoji: '🍁', comment: '宮島の思い出、あの温かい焼きたて', desc: '広島県宮島発祥の伝統銘菓。もみじの形をしたカステラ生地の中にあんこが入る。', story: '修学旅行の宮島で食べた焼きたてもみじ饅頭、あの温かさが忘れられない。', point: 'こしあん、粒あん、抹茶、チョコ、チーズなど味豊富。揚げもみじも人気。' },
+    { name: 'レモン加工品（瀬戸田・大崎下島）', emoji: '🍋', comment: '瀬戸内のレモンは日本一、香りが違う', desc: '広島県は国産レモン生産量日本一。瀬戸田町を中心に、皮まで食べられる無農薬レモンが特徴。', story: 'しまなみ海道のドライブでレモンケーキを買うのが定番。', point: 'レモンケーキ、ジャム、ドレッシング、リキュールなど加工品豊富。' },
+    { name: '尾道ラーメン（阿藻珍味）', emoji: '🍜', comment: '瀬戸内の小魚の出汁、あっさりなのに深い', desc: '広島県尾道市のご当地ラーメン。瀬戸内の小魚出汁の醤油スープに、豚の背脂が浮くのが特徴。', story: '尾道観光の締めは絶対に尾道ラーメン。', point: 'インスタントでもあの独特のスタイルが再現されている。' }
+  ],
+  '山口県': [
+    { name: 'ふぐ加工品（下関・とらふぐ）', emoji: '🐡', comment: '下関のふぐは特別、あのポン酢とのハーモニー', desc: '下関はふぐの水揚げ日本一。とらふぐの刺身、ちり鍋、から揚げなど加工品も充実。', story: '祖父母の家で年末に食べたふぐちり、あの日の贅沢を忘れない。', point: 'ふぐの一夜干し、ふぐせんべい、ふぐの缶詰などお土産に最適。' },
+    { name: '瓦そば（川棚温泉）', emoji: '🍜', comment: '熱した瓦の上で食べるお茶そば、山口の宴会料理', desc: '熱した瓦の上に茶そばと具材をのせて食べる、山口県川棚温泉発祥の郷土料理。', story: '結婚式や祝いの席で必ず出てくる瓦そば、あの豪快さが好き。', point: '家庭ではホットプレートで代用可能。錦糸卵、牛肉、レモンが必須。' },
+    { name: '岩国寿司（角ずし）', emoji: '🍣', comment: 'あの押し寿司の色鮮やかさ', desc: '山口県岩国市の郷土料理。木枠で押した押し寿司で、錦糸卵や瀬戸内の魚介類で彩られる。', story: '祖父母の家に行くと必ず岩国寿司。あの華やかさが好き。', point: 'お祝い事の定番。冷めても美味しく作られている。' },
+    { name: 'ういろう（豆子郎・御堀堂）', emoji: '🍡', comment: '名古屋じゃなくて山口のういろう、これも美味しい', desc: '山口県のういろうは、わらび粉を使ったもちもち食感が特徴。名古屋のういろうとは製法が違う。', story: '山口県民は「ういろうは山口も名産」と主張したい。', point: '「豆子郎（とうしろう）」が有名。日持ちがしないので早めに。' },
+    { name: '夏みかん加工品（萩・長門）', emoji: '🍊', comment: '萩の白壁と夏みかん、原風景', desc: '山口県萩市は夏みかんの発祥地。爽やかな酸味と苦味が特徴で、加工品が豊富。', story: '萩の観光で見かける夏みかんの黄色い実、山口の春の風物詩。', point: 'マーマレード、ゼリー、リキュールなど加工品が豊富。' }
+  ],
+  '徳島県': [
+    { name: 'すだち加工品', emoji: '🍋', comment: '焼き魚にはすだち、当たり前だった', desc: '徳島県はすだちの生産量日本一（シェア98%）。爽やかな香りと酸味が魚料理に欠かせない。', story: '実家では焼き魚に必ずすだち。東京でレモンが出てきて違和感。', point: 'すだち酢、ポン酢、ドレッシングなど加工品が豊富。' },
+    { name: '鳴門金時（さつまいも）加工品', emoji: '🍠', comment: 'ほくほくの黄色い芋、鳴門の砂地で育つ', desc: '徳島県鳴門地方で栽培される高級さつまいも。砂地で育つため甘みが強く、ホクホクとした食感。', story: '実家では秋になると鳴門金時の焼き芋が定番だった。', point: 'スイートポテト、大学芋、干し芋、羊羹などお菓子が絶品。' },
+    { name: '阿波和三盆（岡田製糖所）', emoji: '🍬', comment: '上品な甘さの高級砂糖、和菓子の別格', desc: '徳島県で作られる伝統的な和三盆糖。細かな粒子で口溶けが良く、上品な甘さが特徴。', story: 'お茶会で出てくる和三盆のお干菓子、あの上品さが忘れられない。', point: '和三盆のお干菓子、飴、クッキーなど高級和菓子に。' },
+    { name: '徳島ラーメン（王王軒・いのたに）', emoji: '🍜', comment: '生卵をのせる茶系ラーメン、徳島流', desc: '甘辛い豚骨醤油スープに、生卵をのせて食べる徳島独特のラーメン。「茶系」「白系」「黄系」がある。', story: '徳島に帰ると必ず食べる茶系ラーメン、あの甘辛さがクセになる。', point: '生卵は必須。豚バラ肉の甘辛煮がトッピングに。' },
+    { name: '半田そうめん（竹田製麺）', emoji: '🍜', comment: '普通のそうめんより太い、コシがある', desc: '徳島県つるぎ町の伝統素麺。手延べで作られ、他の素麺より太めでコシが強い。', story: '実家では夏の食卓に半田そうめん。あのコシは他では味わえない。', point: '冷やしそうめん、にゅうめん、炒め物にも。日持ちする。' }
+  ],
+  '香川県': [
+    { name: '讃岐うどん（さぬきうどん・冷凍・生麺）', emoji: '🍜', comment: 'うどんは香川に限る、他は認めない', desc: '香川県は「うどん県」と呼ばれる本場。コシの強い麺と、いりこ出汁のつゆが特徴。', story: '上京してから、東京のうどんに絶望する香川県民あるある。', point: '「亀城庵」「石丸製麺」など有名店の冷凍うどんがおすすめ。' },
+    { name: 'オリーブ加工品（小豆島）', emoji: '🫒', comment: '小豆島のオリーブオイル、日本産の別格', desc: '小豆島は日本のオリーブ栽培発祥地。100年以上の歴史を持ち、高品質なオリーブ製品が名産。', story: '祖父母の家で使うオリーブオイルは絶対に小豆島産。', point: 'エキストラバージンオイル、オリーブの塩漬け、化粧品まで。' },
+    { name: '手延べそうめん（小豆島）', emoji: '🍜', comment: '小豆島そうめん、あの細さとコシ', desc: '小豆島の手延べそうめんは、細さと喉ごしの良さが特徴。江戸時代から続く伝統の製法。', story: '夏になると実家から小豆島そうめんが届く。', point: '「島の光」ブランドが有名。冷やしそうめん、にゅうめんに。' },
+    { name: 'いりこ（伊吹島産）', emoji: '🐟', comment: '出汁は絶対いりこ、香川の常識', desc: '香川県観音寺市伊吹島産のいりこ（煮干し）は最高級品。うどんの出汁に欠かせない。', story: '実家の味噌汁は絶対にいりこ出汁。かつお出汁は違うんだ。', point: '出汁パックタイプなら手軽に本格出汁。おやつにそのまま食べても美味しい。' },
+    { name: '骨付鳥（一鶴・寄鳥味鳥）', emoji: '🍗', comment: '香川のB級グルメの王様、キャベツと一緒に', desc: '丸亀市発祥のご当地グルメ。骨付きの鶏もも肉をスパイスで焼いた豪快な料理。', story: '「おやどり」と「ひなどり」の派閥がある、香川県民の悩ましい選択。', point: '冷凍で通販可能。オーブンで焼き直せば本場の味に。' }
+  ],
+  '愛媛県': [
+    { name: 'ポンジュース（えひめ飲料）', emoji: '🍊', comment: '「蛇口からポンジュース」は都市伝説、でも真実に近い', desc: '愛媛県のみかんジュースの代表格。オレンジ農家の努力から生まれた100%果汁ジュース。', story: '愛媛出身と分かると必ず「蛇口からポンジュース出るの？」と聞かれる。', point: '「まじめなジュース」シリーズは伊予柑や甘夏など柑橘の飲み比べに最適。' },
+    { name: 'みかん加工品（伊予柑・せとか）', emoji: '🍊', comment: '愛媛のみかんは日本一、他県は認めない', desc: '愛媛県は温州みかんの生産量全国1位。「伊予柑」「せとか」「デコポン」など品種多数。', story: '冬になると実家から段ボールでみかんが届く、愛媛あるある。', point: 'ゼリー、ジャム、リキュール、ドライフルーツなど加工品も豊富。' },
+    { name: 'じゃこ天（宇和島・八幡浜）', emoji: '🐟', comment: '晩酌のあて、生姜醤油で食べる', desc: '愛媛県南予地方の郷土料理。ホタルジャコなどの小魚を丸ごとすり潰して揚げた練り物。', story: '祖父の晩酌のお供、じゃこ天。あの魚の骨のジャリッと感が好き。', point: '軽く炙って生姜醤油で。ビールや日本酒に合う。' },
+    { name: '鯛めしの素（宇和島・松山）', emoji: '🐟', comment: '鯛めしは愛媛の二大流派、宇和島式と松山式', desc: '愛媛県の郷土料理。宇和島風は生の鯛を醤油ダレに漬けてご飯にのせる。松山風は炊き込みご飯。', story: '実家は宇和島出身なので、生の鯛の卵かけご飯風。あれは他では食べられない。', point: 'レトルトの素で手軽に。真鯛の切り身を用意すれば本場の味に。' },
+    { name: '坊っちゃん団子・タルト（一六本舗）', emoji: '🍡', comment: '松山の茶菓子と言えばこれ、上品な甘さ', desc: '夏目漱石の『坊っちゃん』にも登場する松山名物。3色の団子とタルトが有名。', story: '道後温泉に行くと必ず買うお土産、坊っちゃん団子。', point: '一六タルトのゆず風味は特に人気。緑茶と一緒に。' }
+  ],
+  '高知県': [
+    { name: 'カツオのたたき（明神水産・ひろめ市場）', emoji: '🐟', comment: '藁焼きの香ばしさ、生姜と塩で食べる', desc: '高知県は鰹の消費量日本一。藁焼きにしたカツオのたたきは、香ばしい表面と生の中身の対比が絶妙。', story: '実家では日常の食卓にカツオのたたき。あの藁の香りが恋しい。', point: '塩たたきが本場流。にんにくスライスとみょうがをたっぷりで。' },
+    { name: '柚子加工品（馬路村・北川村）', emoji: '🍋', comment: 'ゆず胡椒、ポン酢、実家の万能調味料', desc: '高知県は柚子の生産量日本一。馬路村のゆず加工品は特に有名で、全国的にファンが多い。', story: '実家の冷蔵庫には常に柚子酢があった、高知の常識。', point: '「ゆずの村」ポン酢、ゆず胡椒、ゆず茶など加工品豊富。' },
+    { name: '芋けんぴ（澁谷食品・水車亭）', emoji: '🍠', comment: 'おやつと言えば芋けんぴ、あのカリカリ感', desc: '高知県はさつまいもの加工品も名産。特に芋けんぴは全国的に人気で、カリカリ食感と甘さが絶妙。', story: '実家では常に芋けんぴが常備されてた、高知のおやつ文化。', point: '「塩けんぴ」は塩気と甘さのバランスが絶妙。' },
+    { name: '土佐のお酒（司牡丹・酔鯨）', emoji: '🍶', comment: '高知の酒豪文化、宴会は「返杯」', desc: '高知県は酒豪の県として有名。司牡丹、酔鯨、久礼など辛口の淡麗な酒質が特徴。', story: '実家の宴会は必ず土佐の酒。返杯文化で誰も無事に帰れない。', point: 'カツオのたたきに合うのは絶対に土佐の酒。冷やで。' },
+    { name: '土佐文旦・小夏加工品', emoji: '🍊', comment: '春の柑橘、土佐文旦の爽やかな酸味', desc: '土佐文旦は高知の代表的な柑橘。プリプリとした果肉と爽やかな酸味が特徴。小夏（日向夏）も人気。', story: '春になると実家から文旦が届く、高知の春の風物詩。', point: 'ゼリー、マーマレード、ピールなど加工品も美味しい。' }
+  ],
+  '福岡県': [
+    { name: '明太子（ふくや・かねふく・やまや）', emoji: '🌶️', comment: 'ご飯のお供の絶対王者、朝食に必須', desc: '博多を代表するご当地食品。スケトウダラの卵を唐辛子調味液に漬け込んだ、ピリ辛の珍味。', story: '実家の朝食には必ず明太子。上京してから明太子欠乏症になる。', point: 'ふくやは元祖。かねふく、やまやも人気。パスタや卵焼きにも。' },
+    { name: '博多ラーメン（一風堂・一蘭・うまかっちゃん）', emoji: '🍜', comment: '豚骨スープの替え玉文化、これが博多', desc: '福岡県のご当地ラーメン。濃厚な豚骨スープと極細のストレート麺が特徴。「バリカタ」など麺の硬さを指定するのが本場流。', story: '博多に帰ると必ず一蘭か一風堂。あの豚骨臭が実家の匂い。', point: 'ハウス食品「うまかっちゃん」は九州限定販売時代の伝説の袋麺。' },
+    { name: 'めんべい（山口油屋福太郎）', emoji: '🥮', comment: '福岡土産の新定番、明太子×せんべい', desc: '明太子入りのせんべい。パリッとした食感とピリ辛の明太子の相性が絶妙。', story: '出張の福岡土産と言えばめんべい、外れなし。', point: 'プレーン、マヨネーズ、ネギ、辛口など味豊富。' },
+    { name: 'あまおう加工品（福岡いちご）', emoji: '🍓', comment: '大粒で真っ赤な高級いちご、贅沢な冬', desc: '福岡県が誇るブランドいちご「あまおう」。「あかい・まるい・おおきい・うまい」の頭文字。', story: 'あまおうが東京のスーパーに並んでるのを見ると誇らしい。', point: 'ジャム、ゼリー、リキュール、大福など加工品豊富。' },
+    { name: 'もつ鍋レトルト（一藤・楽天地）', emoji: '🍲', comment: '博多の冬と言えばもつ鍋、キャベツたっぷり', desc: '福岡発祥のもつ鍋。牛もつ、キャベツ、ニラ、にんにくを醤油または味噌スープで煮込む。', story: '冬の博多に帰ると必ずもつ鍋。上京してから恋しくてたまらない。', point: '〆はちゃんぽん麺が絶対。豪華なセットは家族で楽しめる。' }
+  ],
+  '佐賀県': [
+    { name: '佐賀牛レトルト・しぐれ煮', emoji: '🥩', comment: '知る人ぞ知るブランド和牛、松阪牛より好き', desc: '佐賀県のブランド和牛。JA全農が定めた厳しい基準をクリアした最高級和牛のみが名乗れる。', story: 'お盆に佐賀の親戚宅で食べた佐賀牛、あの日を忘れない。', point: 'レトルトカレー、しぐれ煮、ジャーキーなど加工品も本格派。' },
+    { name: '呼子イカ加工品（イカシュウマイ・イカ焼売）', emoji: '🦑', comment: '呼子の透明なイカ、あの活き造りが忘れられない', desc: '佐賀県唐津市呼子町はヤリイカの名産地。活き造りの透明なイカが有名。', story: '呼子の朝市で食べたイカの活き造り、あの透明さは他では見られない。', point: 'イカシュウマイ、イカのしゅうまい、イカせんべいなど加工品も豊富。' },
+    { name: '嬉野茶（うれしの茶）', emoji: '🍵', comment: '実家の急須は嬉野茶、まろやかな甘み', desc: '佐賀県嬉野市の名産。玉緑茶と呼ばれる独特の製法で、まろやかで甘みのある味わい。', story: '実家では毎日嬉野茶。上京してから安いお茶で我慢する日々。', point: '玉緑茶特有の丸みのある茶葉。急須で淹れると甘みが引き立つ。' },
+    { name: '小城羊羹（村岡総本舗・小城本家）', emoji: '🍫', comment: '外は砂糖のシャリシャリ、中はしっとり', desc: '佐賀県小城市の名物。表面に砂糖の結晶が浮いた、独特の食感の羊羹。', story: '祖父母の家で食べた小城羊羹、あの砂糖のシャリシャリ感が特別。', point: '「昔ながら」の切り羊羹が本物。緑茶とよく合う。' },
+    { name: '有田焼カップ入り高級お茶漬け・ふりかけ', emoji: '🍚', comment: '有田焼と佐賀の食のコラボ', desc: '佐賀県は有田焼の産地。高級な有田焼のカップに、佐賀の名産品を詰め合わせた贈答品が人気。', story: '祖父母の家には有田焼のカップがずらり、佐賀県民のプライド。', point: '実用的でありながら美術品。結婚祝いや贈答品に最適。' }
+  ],
+  '長崎県': [
+    { name: 'カステラ（福砂屋・文明堂・松翁軒）', emoji: '🍰', comment: '底のザラメが最高、あの卵の風味', desc: '長崎を代表する銘菓。ポルトガル伝来の南蛮菓子で、しっとりとした食感と底のザラメが特徴。', story: '実家では特別な日にカステラ。あの底のザラメが一番好きだった。', point: '福砂屋の「V字型」パッケージが有名。抹茶、チョコ、ザラメなど種類豊富。' },
+    { name: 'ちゃんぽん（リンガーハット・冷凍）', emoji: '🍜', comment: '野菜がたっぷりの長崎ちゃんぽん、栄養満点', desc: '長崎発祥の中華風麺料理。豚骨と鶏骨のスープに、野菜、豚肉、海鮮をたっぷり入れた贅沢な一杯。', story: '長崎に帰ると必ずリンガーハット、上京してから懐かしくて通う。', point: '冷凍ちゃんぽんは家庭でも本格的。皿うどんセットも人気。' },
+    { name: '角煮まんじゅう（岩崎本舗）', emoji: '🥟', comment: '長崎中華街の名物、トロトロの角煮', desc: '長崎中華街発祥。トロトロに煮込んだ豚の角煮を、ふわふわの中華まんじゅうで挟んだ絶品。', story: '長崎観光の楽しみと言えば角煮まんじゅう、あのトロトロ感。', point: '冷凍で全国配送可能。蒸すか電子レンジで温めるだけ。' },
+    { name: '皿うどん（リンガーハット・チョーコー）', emoji: '🍜', comment: 'パリパリの細麺にとろみのある餡、長崎名物', desc: '長崎発祥の中華風麺料理。パリパリに揚げた細麺（または太麺）に、あんかけをかけて食べる。', story: '長崎の中華料理の思い出、パリパリ麺の音まで再現したい。', point: 'ソースをかけるのが長崎流。ウスターソースが必須。' },
+    { name: 'よりより（唐人巻）', emoji: '🥨', comment: '長崎中華街の隠れ名物、硬いお菓子', desc: '長崎中華街の伝統的な唐菓子。ねじった形の硬いドーナツのような食べ物。', story: '祖父の歯を心配しながら食べたよりより、あの硬さが特徴。', point: '緑茶やコーヒーに浸して食べると柔らかくなり食べやすい。' }
+  ],
+  '熊本県': [
+    { name: 'いきなり団子（長寿庵・肥後屋）', emoji: '🍡', comment: 'さつまいもとあんこの黄金コンビ', desc: '熊本の郷土菓子。輪切りのさつまいもとあんこを、蒸し団子の皮で包んだ素朴な味。', story: '実家に帰ると必ず食べる、あの素朴な優しい味。', point: '冷凍で全国配送可能。蒸し直すと出来立ての味に。' },
+    { name: '辛子蓮根（森からし蓮根）', emoji: '🌸', comment: 'ツーンとくる辛さ、日本酒に合う', desc: '熊本を代表する郷土料理。蓮根の穴に和辛子入りの味噌を詰めて揚げた一品。', story: '祖父の晩酌のお供、辛子蓮根。あのツーンとくる辛さが大人の味。', point: '真空パックで日持ちする。日本酒と合わせて。' },
+    { name: '熊本ラーメン（味千・桂花・こむらさき）', emoji: '🍜', comment: 'にんにくチップと焦がしにんにく油、あの香り', desc: '熊本ラーメンは、豚骨と鶏骨のダブルスープに、焦がしにんにく油（マー油）が特徴。', story: '熊本の桂花ラーメン、あのマー油の香りが恋しい。', point: 'カップ麺やインスタントでも「マー油」入りが本場の味。' },
+    { name: '太平燕（たいぴーえん・熊本発祥）', emoji: '🍲', comment: '春雨スープ、熊本の中華料理', desc: '熊本発祥の中華料理。春雨、野菜、豚肉、海鮮の入ったヘルシーな麺料理。', story: '中学校の給食に必ず出た太平燕、熊本県民のソウルフード。', point: 'インスタントも販売中。ヘルシーで女性に人気。' },
+    { name: 'くまモングッズ・熊本銘菓', emoji: '🐻', comment: 'ゆるキャラの王様、県民の誇り', desc: '熊本県のマスコット「くまモン」パッケージのお菓子や食品。県産食材使用のものも多い。', story: 'くまモンを見ると帰省したくなる熊本県民あるある。', point: 'クッキー、キャンディー、ふりかけなど種類豊富。お土産に最適。' }
+  ],
+  '大分県': [
+    { name: 'とり天（大分名物）', emoji: '🍗', comment: '鶏の天ぷら、酢醤油で食べる大分流', desc: '大分県発祥のご当地グルメ。鶏肉を天ぷらの衣で揚げた、ジューシーな逸品。酢醤油で食べるのが本場流。', story: '実家の食卓に定番のとり天、母の味を思い出す。', point: '「とり天粉」で家庭でも簡単に作れる。酢醤油と辛子でどうぞ。' },
+    { name: 'ゆず胡椒（大分・湯布院）', emoji: '🌶️', comment: '万能調味料、鍋に必須', desc: '大分県は柚子胡椒の発祥地。青柚子と青唐辛子、塩を練り合わせた、爽やかでピリ辛の調味料。', story: '大分の親戚が作る手作りゆず胡椒、市販品とは全然違う。', point: '鍋、うどん、焼き鳥、刺身など何にでも合う万能調味料。' },
+    { name: 'かぼす加工品', emoji: '🍋', comment: '大分と言えばかぼす、すだちじゃないよ', desc: '大分県はかぼすの生産量日本一（シェア98%）。まろやかな酸味と爽やかな香りが特徴。', story: '実家では焼き魚に必ずかぼす。徳島のすだちとの違いに拘る。', point: 'かぼすポン酢、ジュース、リキュールなど加工品豊富。' },
+    { name: 'だんご汁（大分郷土料理）', emoji: '🍜', comment: '平たい麺の味噌汁、寒い日に食べたい', desc: '大分県の郷土料理。平たく伸ばした小麦粉の団子と、季節の野菜を味噌で煮込む素朴な料理。', story: '祖母が作ってくれただんご汁、あの平たい麺が特徴的。', point: 'インスタントタイプでも本格的。冬の温かい一品。' },
+    { name: '関あじ・関さば加工品（佐賀関）', emoji: '🐟', comment: 'ブランド魚の代表、脂の乗りが違う', desc: '大分県佐賀関で漁獲される高級ブランド魚。厳しい基準をクリアしたものだけが「関」の名を名乗れる。', story: '実家の特別な日には関あじの刺身。あの脂の乗りは別格。', point: '一夜干し、缶詰、味噌漬けなど加工品も高級感がある。' }
+  ],
+  '宮崎県': [
+    { name: 'マンゴー加工品（宮崎完熟マンゴー）', emoji: '🥭', comment: '「太陽のたまご」高すぎるけど、たまに実家で贅沢', desc: '宮崎県の高級マンゴー「太陽のたまご」は、糖度15度以上、重さ350g以上の厳しい基準をクリアしたもの。', story: 'お中元で頂くマンゴーは家族全員が楽しみにしていた贅沢な瞬間。', point: 'マンゴープリン、ゼリー、ドライフルーツなど加工品でも高級感。' },
+    { name: 'チキン南蛮ソース・タルタル（延岡発祥）', emoji: '🍗', comment: '甘酢とタルタルソースの黄金コンビ', desc: '宮崎県延岡市発祥のご当地グルメ。揚げた鶏肉に甘酢ダレとタルタルソースをかけた贅沢な一品。', story: '実家の食卓に週1回はチキン南蛮、宮崎県民の家庭料理。', point: '甘酢ダレとタルタルソースのセットが便利。ご飯が進む一品。' },
+    { name: '宮崎牛レトルト・しぐれ煮', emoji: '🥩', comment: '和牛オリンピック2連覇、日本一の和牛', desc: '宮崎牛は和牛オリンピック（全国和牛能力共進会）で3大会連続内閣総理大臣賞を受賞した日本最高峰の和牛。', story: '実家の特別な日には宮崎牛のすき焼き、家族全員の楽しみ。', point: 'レトルトカレー、しぐれ煮、ハンバーグなど加工品も本格派。' },
+    { name: '日向夏加工品', emoji: '🍋', comment: '白いワタも食べる、日向夏の食べ方', desc: '宮崎県特産の柑橘。爽やかな酸味と、皮の白い部分（アルベド）まで食べられるのが特徴。', story: '実家では春になると日向夏、あの独特の食べ方が好き。', point: 'ゼリー、マーマレード、ドライフルーツなど加工品も美味しい。' },
+    { name: '冷や汁の素（宮崎郷土料理）', emoji: '🥣', comment: '夏の宮崎の朝食、冷たい味噌汁ご飯', desc: '宮崎の郷土料理。焼き味噌と煮干しのだし汁に、きゅうり、豆腐、大葉を入れて冷やしてご飯にかける。', story: '夏休みの朝食は必ず冷や汁、暑い宮崎の知恵。', point: 'インスタントでも本格的。夏バテ防止に最適。' }
+  ],
+  '鹿児島県': [
+    { name: 'さつま揚げ（有村屋・月揚庵・松野下蒲鉾）', emoji: '🍢', comment: '「つけあげ」と呼ぶ、鹿児島の常識', desc: '鹿児島県発祥の魚肉練り物。鹿児島では「つけあげ」と呼ぶ。甘めの味付けが特徴。', story: '実家の食卓には必ずつけあげ。上京してから「さつま揚げ」と呼ぶことに違和感。', point: 'プレーン、ごぼう、いか、チーズなど種類豊富。軽く炙ると美味しい。' },
+    { name: '黒豚レトルト・しゃぶしゃぶ（かごしま黒豚）', emoji: '🐷', comment: '普通の豚とは肉質が全然違う', desc: '鹿児島県のブランド豚「かごしま黒豚」。バークシャー種で、脂身の甘さと肉質の緻密さが特徴。', story: 'お正月の贅沢、黒豚のしゃぶしゃぶ。あの脂の甘さは別格。', point: 'レトルトカレー、しゃぶしゃぶセット、ソーセージなど加工品豊富。' },
+    { name: '安納芋加工品（種子島）', emoji: '🍠', comment: '蜜芋、あのねっとりした甘さは反則', desc: '鹿児島県種子島発祥の高級さつまいも。糖度が高く、しっとりとした食感が特徴。', story: '種子島の親戚から届く安納芋、あの甘さは他では味わえない。', point: '焼き芋、スイートポテト、干し芋、大学芋など加工品豊富。' },
+    { name: '黒糖加工品・かるかん（薩摩蒸気屋・明石屋）', emoji: '🍡', comment: 'かるかんは鹿児島土産の定番', desc: '鹿児島名物「かるかん」は、山芋と米粉、砂糖を使ったふわふわの蒸し菓子。あんこ入りも人気。', story: '祖父母の家で食べたかるかん、あのフワフワ感が忘れられない。', point: '薩摩蒸気屋のかるかん饅頭が有名。個包装でお土産に最適。' },
+    { name: '知覧茶・黒糖焼酎', emoji: '🍵', comment: '知覧茶の香り、鹿児島の朝', desc: '鹿児島県は日本一の茶所（生産量2位、荒茶生産1位）。知覧茶は特に有名で、深蒸し煎茶が主流。', story: '実家では毎朝知覧茶。上京してから普通のお茶に不満。', point: '深蒸し煎茶、番茶、焙じ茶など種類豊富。黒糖焼酎とセットで。' }
+  ],
+  '沖縄県': [
+    { name: 'ちんすこう（新垣菓子店・ナンポー）', emoji: '🍪', comment: '沖縄土産の絶対王者、あの塩気と甘さ', desc: '琉球王朝時代から伝わる沖縄伝統菓子。ラードと小麦粉、砂糖で作る、ホロッとした食感が特徴。', story: '沖縄修学旅行のお土産と言えばちんすこう。今でも実家で食べる。', point: '塩、紅芋、黒糖、パイン、マンゴーなど味豊富。定番は塩ちんすこう。' },
+    { name: '紅芋タルト（御菓子御殿）', emoji: '🍠', comment: '沖縄の紫色、あの独特の甘さ', desc: '沖縄の紅芋を使ったタルト。1986年発売の御菓子御殿のロングセラー商品。', story: '沖縄土産で必ず買う紅芋タルト。あの色と甘さが特別。', point: '個包装で日持ちする。冷やして食べても美味しい。' },
+    { name: 'サーターアンダギー（サーターアンダーギー）', emoji: '🍩', comment: '沖縄のドーナツ、丸い形が縁起物', desc: '沖縄の伝統的な揚げ菓子。小麦粉、砂糖、卵を混ぜて丸めて揚げた、外はカリッと中はしっとり。', story: '祖母が作ってくれたサーターアンダギー、あの手作りの味が恋しい。', point: 'ミックス粉で家庭でも簡単に作れる。プレーン、黒糖、紅芋味など。' },
+    { name: '泡盛ミニボトル（久米仙・残波・瑞泉）', emoji: '🍶', comment: '沖縄の宴会は泡盛、水割りで一晩', desc: '沖縄伝統の蒸留酒。タイ米を原料に、黒麹菌で仕込む独特の製法。古酒（クース）は高級品。', story: '実家の宴会は必ず泡盛の水割り、あの独特の香り。', point: 'ミニボトルの飲み比べセットが楽しい。水割り、ロック、コーラ割りなど。' },
+    { name: 'ラフテー缶・ソーキそば', emoji: '🍜', comment: 'ソーキそばは沖縄の魂、あの太麺', desc: 'ラフテーは豚の角煮の沖縄版。ソーキそばは、豚のスペアリブを乗せた沖縄そばの人気メニュー。', story: '沖縄に帰ると必ずソーキそば、上京してから恋しくてたまらない。', point: 'ソーキそばセット、ラフテー缶詰など。三枚肉タイプも人気。' }
+  ]
+};
+
+// 商品名から人気TOP6を選定（各地域からバランス良く）
+const popularProducts = [
+  { pref: '北海道', productIndex: 4 }, // 白い恋人
+  { pref: '福岡県', productIndex: 0 }, // 明太子
+  { pref: '大阪府', productIndex: 0 }, // たこ焼き
+  { pref: '長崎県', productIndex: 0 }, // カステラ
+  { pref: '愛媛県', productIndex: 0 }, // ポンジュース
+  { pref: '沖縄県', productIndex: 0 }  // ちんすこう
+];
+
+// 都道府県のふりがな（50音順ソート用）
+const prefReadings = {
+  '北海道': 'ほっかいどう', '青森県': 'あおもり', '岩手県': 'いわて', '宮城県': 'みやぎ',
+  '秋田県': 'あきた', '山形県': 'やまがた', '福島県': 'ふくしま', '茨城県': 'いばらき',
+  '栃木県': 'とちぎ', '群馬県': 'ぐんま', '埼玉県': 'さいたま', '千葉県': 'ちば',
+  '東京都': 'とうきょう', '神奈川県': 'かながわ', '新潟県': 'にいがた', '富山県': 'とやま',
+  '石川県': 'いしかわ', '福井県': 'ふくい', '山梨県': 'やまなし', '長野県': 'ながの',
+  '岐阜県': 'ぎふ', '静岡県': 'しずおか', '愛知県': 'あいち', '三重県': 'みえ',
+  '滋賀県': 'しが', '京都府': 'きょうと', '大阪府': 'おおさか', '兵庫県': 'ひょうご',
+  '奈良県': 'なら', '和歌山県': 'わかやま', '鳥取県': 'とっとり', '島根県': 'しまね',
+  '岡山県': 'おかやま', '広島県': 'ひろしま', '山口県': 'やまぐち', '徳島県': 'とくしま',
+  '香川県': 'かがわ', '愛媛県': 'えひめ', '高知県': 'こうち', '福岡県': 'ふくおか',
+  '佐賀県': 'さが', '長崎県': 'ながさき', '熊本県': 'くまもと', '大分県': 'おおいた',
+  '宮崎県': 'みやざき', '鹿児島県': 'かごしま', '沖縄県': 'おきなわ'
+};
+
+/* ============================================ */
+/* カスタマイズ箇所④：初期化処理                  */
+/* ============================================ */
+
+// 地域別ボタン生成
+function renderRegionButtons() {
+  const container = document.getElementById('region-container');
+  container.innerHTML = '';
+  Object.keys(regionData).forEach(region => {
+    const group = document.createElement('div');
+    group.className = 'region-group';
+    const title = document.createElement('div');
+    title.className = 'region-title';
+    title.innerHTML = `<i class="fas ${regionIcons[region]}"></i>${region}`;
+    group.appendChild(title);
+    
+    const btnWrap = document.createElement('div');
+    btnWrap.className = 'pref-buttons';
+    regionData[region].forEach(pref => {
+      const btn = document.createElement('button');
+      btn.className = 'pref-btn';
+      btn.textContent = pref;
+      btn.dataset.pref = pref;
+      btn.onclick = () => selectPrefecture(pref);
+      btnWrap.appendChild(btn);
+    });
+    group.appendChild(btnWrap);
+    container.appendChild(group);
+  });
+}
+
+// 50音順プルダウン生成
+function renderAiueoSelect() {
+  const select = document.getElementById('pref-select');
+  const sorted = Object.keys(prefReadings).sort((a, b) => 
+    prefReadings[a].localeCompare(prefReadings[b], 'ja')
+  );
+  sorted.forEach(pref => {
+    const option = document.createElement('option');
+    option.value = pref;
+    option.textContent = `${pref}（${prefReadings[pref]}）`;
+    select.appendChild(option);
+  });
+  select.onchange = (e) => {
+    if (e.target.value !== 'popular') selectPrefecture(e.target.value);
+  };
+}
+
+// タブ切替
+function initTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.getElementById('region-container').classList.toggle('active', tab === 'region');
+      document.getElementById('aiueo-container').classList.toggle('active', tab === 'aiueo');
+    };
+  });
+}
+
+// 都道府県選択
+function selectPrefecture(pref) {
+  document.querySelectorAll('.pref-btn').forEach(b => {
+    b.classList.toggle('selected', b.dataset.pref === pref);
+  });
+  
+  const display = document.getElementById('current-pref');
+  display.querySelector('.name').innerHTML = `<i class="fas fa-map-pin"></i>${pref}のご当地グルメ`;
+  
+  renderProducts(pref);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+// 商品カード生成
+function renderProducts(pref) {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '';
+  
+  let productsToShow = [];
+  
+  if (pref === 'popular') {
+    // 人気TOP6
+    popularProducts.forEach(p => {
+      const product = products[p.pref][p.productIndex];
+      productsToShow.push({ ...product, pref: p.pref, isPopular: true });
+    });
+  } else {
+    // 該当県の全商品
+    products[pref].forEach(p => {
+      productsToShow.push({ ...p, pref: pref, isPopular: false });
+    });
+  }
+  
+  productsToShow.forEach((product, index) => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.style.animationDelay = `${index * 0.08}s`;
+    card.innerHTML = `
+      <div class="product-image">
+        <span class="pref-badge"><i class="fas fa-map-marker-alt"></i> ${product.pref}</span>
+        ${product.isPopular ? '<span class="popular-badge"><i class="fas fa-crown"></i> 人気</span>' : ''}
+        <span>${product.emoji}</span>
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">${product.name}</h3>
+        <div class="product-comment">${product.comment}</div>
+        <button class="detail-btn" onclick='openModal(${JSON.stringify(product).replace(/'/g, "&#39;")})'>
+          詳しく見る<i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================ */
+/* カスタマイズ箇所⑤：モーダル機能                */
+/* ============================================ */
+
+function openModal(product) {
+  document.getElementById('modal-emoji').textContent = product.emoji;
+  document.getElementById('modal-pref').textContent = `${product.pref.toUpperCase()} / ${product.pref}`;
+  document.getElementById('modal-name').textContent = product.name;
+  document.getElementById('modal-desc').textContent = product.desc || '地元で愛される、都会では手に入りにくい逸品。';
+  document.getElementById('modal-story').textContent = `「${product.story || product.comment}」`;
+  document.getElementById('modal-point').textContent = product.point || 'ご当地の味を、あなたの食卓へ。';
+  
+  // ダミーリンク（実際にはアフィリエイトIDを付けたリンクに置き換え）
+  const searchQuery = encodeURIComponent(product.name);
+  document.getElementById('btn-amazon').href = `https://www.amazon.co.jp/s?k=${searchQuery}`;
+  document.getElementById('btn-rakuten').href = `https://search.rakuten.co.jp/search/mall/${searchQuery}/`;
+  document.getElementById('btn-official').href = `#official-${searchQuery}`;
+  
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// モーダル閉じる処理
+document.getElementById('modal-close').onclick = closeModal;
+document.getElementById('modal-overlay').onclick = (e) => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ============================================ */
+/* 起動処理                                       */
+/* ============================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  renderRegionButtons();
+  renderAiueoSelect();
+  initTabs();
+  renderProducts('popular'); // 初期は人気TOP6
+});
+</script>
+
+</body>
+</html>
